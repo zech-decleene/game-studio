@@ -1,0 +1,41 @@
+[
+  {
+    "id": "R1",
+    "key": "panel-placement",
+    "state": "blocked",
+    "owner": "Bea",
+    "reviewer": "Max",
+    "needs": [
+      "R2"
+    ],
+    "tools": [
+      "unity-edit"
+    ],
+    "writes": [
+      "Assets/Scenes/Sample.unity",
+      "Assets/Scenes/Sample.unity.meta",
+      "_resources/UnityEditor"
+    ],
+    "goal": "Place the panel in the sample scene.",
+    "check": "The panel swings clear of the adjacent wall.",
+    "note": "Example only. Resume after R2 approval. Clearance measurements are in the layout brief."
+  },
+  {
+    "id": "R2",
+    "key": "hinged-panel",
+    "state": "active",
+    "owner": "Petra",
+    "reviewer": "Cleo",
+    "needs": [],
+    "tools": [
+      "blender-model"
+    ],
+    "writes": [
+      "Art/Panel.blend",
+      "Exports/Panel.fbx"
+    ],
+    "goal": "Build a right-hinged panel to the dimensions in the layout brief.",
+    "check": "Verify dimensions, right-hand pivot and orientation in Blender with Astra 6.3 High.",
+    "note": "Example only. Return export path and validation report for R1."
+  }
+]

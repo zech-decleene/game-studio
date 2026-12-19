@@ -1,0 +1,16 @@
+{
+  "git-read": "*",
+  "lfs-read": "*",
+  "scripts": "*",
+  "image-review": "*",
+  "git-local": "Mira Kit",
+  "lfs-config": "Kit",
+  "unity-read": "Mira Ellis Pip Tess Inez Kit Niko Jules Sable Omar Cleo Bruno Petra Ren Lina Echo Rowan Gale Bea Ash Fern Vera Max Quinn Dex",
+  "unity-test": "Inez Kit Niko Jules Sable Omar Ren Lina Vera Max Quinn Dex",
+  "unity-edit": "Inez Kit Niko Jules Sable Omar Ren Lina Echo Rowan Gale Bea Ash Fern",
+  "unity-build": "Kit Inez",
+  "blender-read": "Cleo Bruno Petra Ren Rowan Gale",
+  "blender-model": "Bruno Petra Ren Gale",
+  "image-generate": "Iris Cleo Lina",
+  "claude-consult": "Mira"
+}
