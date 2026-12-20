@@ -1,21 +1,35 @@
 # Game Studio
 
+[**Try Lantern Post in your browser →**](https://zech-decleene.github.io/game-studio/) · [Download Game Studio](https://github.com/zech-decleene/game-studio/archive/refs/heads/main.zip) · [Quick start](#get-started)
+
 **Run a game project with AI agents and keep the creative decisions in your hands.** Game Studio gives your coding agent 27 specialist profiles, a shared task board and a local dashboard. Open it beside your editor to see who owns each task, what needs review and what to playtest next.
 
-[Get started](#get-started) · [Meet the team](studio/ROSTER.md) · [Report a bug or suggest a feature](https://github.com/zech-decleene/game-studio/issues/new/choose) · [Contribute](CONTRIBUTING.md)
+**Try an art review in 30 seconds.** In the [interactive demo](https://zech-decleene.github.io/game-studio/), compare the pier bell with the lighthouse. Request a revision, inspect the new design and approve the concept. Watch the assignment change hands and the board update. No download or sign-in required.
 
 | Overview | Roadmap | Team |
 | :---: | :---: | :---: |
 | [![Overview showing three of six tasks closed and the next playtest](docs/screenshots/Overview.png)](docs/screenshots/Overview.png) | [![Roadmap showing the night crossing milestone and its acceptance check](docs/screenshots/Roadmap.png)](docs/screenshots/Roadmap.png) | [![Team directory showing assignments for Jules and Bea](docs/screenshots/Team.png)](docs/screenshots/Team.png) |
 
-*Lantern Post is a fictional game used for these screenshots. Select an image to enlarge it. Your board starts empty.*
+*Lantern Post is fictional. The demo simulates handoffs in your browser and resets on reload. Your own dashboard starts empty and reads assignments from project files.*
+
+## Keep models consistent across a game
+
+Two props can look good on their own and feel out of place together. Give the next artist an approved reference, a scale anchor and a camera view to match. Then ask a reviewer to compare both pieces in the same light.
+
+| Harbor reference | First concept | After review |
+| :---: | :---: | :---: |
+| ![Lighthouse with a dark roof and a single red stripe](docs/art/coast.svg) | ![Polished violet bell in a square steel frame](docs/art/first.svg) | ![Pier bell with a pitched roof, red stripe and rope pull](docs/art/revision.svg) |
+
+In these concept illustrations, the bell borrows the lighthouse's roof shape, cream paint and red band. The worn rope tells you how to ring it. For a 3D model, the next check is whether those details read from the boat in fog.
+
+[Copy the asset brief](studio/ART_BRIEF.md) for your next prop or [browse the demo gallery](https://zech-decleene.github.io/game-studio/#Art).
 
 ## How it works
 
 Imagine you're making a game about delivering mail by boat. You want players to find a pier in fog without opening the map.
 
 1. **You set the goal.** Describe the experience and how you'll test it in [PROJECT.md](PROJECT.md).
-2. **Mira plans the work.** The producer breaks the crossing into tasks. Jules handles the lighthouse sweep, Echo works on the pier bell and Max checks whether players can tell where the sound comes from.
+2. **Mira plans the work.** The producer breaks the crossing into tasks. Jules handles the lighthouse sweep, Petra builds the pier bell and Cleo reviews it against the harbor reference.
 3. **The team records handoffs.** Each task has an owner, a reviewer and a check. The board flags conflicting edits and unmet dependencies. A fresh session can pick up the last result, evidence and next step from the project files.
 4. **You play the build.** The board counts closed tasks separately from accepted milestones. You decide whether the crossing works and what needs another pass.
 
