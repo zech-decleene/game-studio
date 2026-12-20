@@ -1,42 +1,87 @@
 # Game Studio
 
-A portable, project-local team of 27 named agent profiles for building games. Mira coordinates five departments, each with a lead and specialist roles. The director approves creative changes and accepts milestones.
+**Run a game project with AI agents and keep the creative decisions in your hands.** Game Studio gives your coding agent 27 specialist profiles, a shared task board and a local dashboard. Open it beside your editor to see who owns each task, what needs review and what to playtest next.
 
-| Production and design | Engineering and art | World and QA |
-| --- | --- | --- |
-| ![Team portraits 1](Dashboard/crew0.png) | ![Team portraits 2](Dashboard/crew1.png) | ![Team portraits 3](Dashboard/crew2.png) |
+[Get started](#get-started) · [Meet the team](studio/ROSTER.md) · [Report a bug or suggest a feature](https://github.com/zech-decleene/game-studio/issues/new/choose) · [Contribute](CONTRIBUTING.md)
 
-Found a problem or have an idea? [Report a bug or suggest an improvement](https://github.com/zech-decleene/game-studio/issues/new/choose). [Pull requests are welcome](CONTRIBUTING.md).
+| Overview | Roadmap | Team |
+| :---: | :---: | :---: |
+| [![Overview showing three of six tasks closed and the next playtest](docs/screenshots/Overview.png)](docs/screenshots/Overview.png) | [![Roadmap showing the night crossing milestone and its acceptance check](docs/screenshots/Roadmap.png)](docs/screenshots/Roadmap.png) | [![Team directory showing assignments for Jules and Bea](docs/screenshots/Team.png)](docs/screenshots/Team.png) |
 
-## Start a project
+*Lantern Post is a fictional game used for these screenshots. Select an image to enlarge it. Your board starts empty.*
 
-Use Python 3.11 or later. The studio utilities use the standard library. Game tools such as Unity and Blender are separate installs.
+## How it works
 
-1. Extract a fresh copy of the template into an empty project folder. For an existing project use `python -B install.py PATH_TO_PROJECT` from this template. It checks for collisions and preserves an existing AGENTS.md. Review and merge any conflicting instructions before use.
-2. In that project's copy, fill in [PROJECT.md](PROJECT.md) and configure [milestone checks](studio/project.json). Each project keeps an independent board, memory and evidence history.
-3. Open the folder in your agent host. Ask Mira to read AGENTS.md, inspect the current brief and plan the first milestone. Explicitly request delegation when you want the studio to run.
-4. Run the checks below. Open [Dashboard/index.html](Dashboard/index.html) **locally** in a browser. Keep the watcher running for automatic updates, or omit `--watch` to rebuild once.
+Imagine you're making a game about delivering mail by boat. You want players to find a pier in fog without opening the map.
+
+1. **You set the goal.** Describe the experience and how you'll test it in [PROJECT.md](PROJECT.md).
+2. **Mira plans the work.** The producer breaks the crossing into tasks. Jules handles the lighthouse sweep, Echo works on the pier bell and Max checks whether players can tell where the sound comes from.
+3. **The team records handoffs.** Each task has an owner, a reviewer and a check. The board flags conflicting edits and unmet dependencies. A fresh session can pick up the last result, evidence and next step from the project files.
+4. **You play the build.** The board counts closed tasks separately from accepted milestones. You decide whether the crossing works and what needs another pass.
+
+The profiles are instructions for a compatible agent host. Your host runs the agents and controls tool access. Installing the template starts no background agents. The dashboard reads recorded assignments and short-lived session reports.
+
+## Get started
+
+You'll need **Python 3.11+**. The studio scripts use the standard library. For agent-led work, open the project in a coding agent that reads repository instructions such as [AGENTS.md](AGENTS.md).
+
+### 1. Choose a project folder
+
+**Starting fresh?** [Download the ZIP](https://github.com/zech-decleene/game-studio/archive/refs/heads/main.zip) and extract it into a new project folder. Open `Dashboard/index.html` in your browser for an immediate preview.
+
+**Already building a game?** Run these commands from the parent folder of your game, replacing `MyGame` with your existing folder name.
+
+```sh
+git clone https://github.com/zech-decleene/game-studio.git
+cd game-studio
+python -B install.py ../MyGame
+cd ../MyGame
+```
+
+The installer checks for collisions before copying. If you already have an `AGENTS.md`, it leaves your file in place. Merge the [studio instructions](AGENTS.md) into it manually.
+
+### 2. Plan your first playable milestone
+
+Fill in [PROJECT.md](PROJECT.md) with the game idea, engine, target device and one action you can playtest. The guide includes a sample roadmap for [studio/memory.json](studio/memory.json), acceptance checks for [studio/project.json](studio/project.json) and an optional gallery for the **Art** tab.
+
+Open the game folder in your agent host and try this prompt.
+
+> Mira, read AGENTS.md and PROJECT.md. Propose the smallest playable milestone for my game. Give each task an owner, a reviewer and a way to test it. Show me the dependencies and the first playtest route. Wait for my approval before starting development.
+
+When you're ready, tell Mira to start the approved work and explicitly request delegation if your host supports it.
+
+### 3. Keep the dashboard open
+
+Run these commands from **your game folder**.
 
 ```sh
 python -B studio/memory.py
 python -B studio/toolchain.py check
-python -B -m unittest discover -s studio
 python -B studio/dashboard.py --watch
 ```
 
-The dashboard shows recorded assignments, handoffs and reviewer activity. Select a row for the agent's profile. The watcher reads local files and starts no server. It retains the latest 80 observed changes in Dashboard/snapshot.json. Keep project snapshots and local evidence private. The shipped example view starts with an empty board.
+Open `Dashboard/index.html` locally in a browser or editor sidebar. Leave the watcher running to refresh the dashboard as files change. For a one-time rebuild, omit `--watch`. No web server is required.
 
-## Sidebar dashboard
+<details>
+<summary>How to read activity and keep project data private</summary>
 
-**Overview** shows the current focus, open work, reviewers and recent handoffs. Select a task to see the people involved. **Roadmap** separates closed tasks from director approval. **Team** filters the roster by department and assignment. **Art** opens local previews and source files. [Configure the roadmap and gallery](PROJECT.md).
+An assignment shows responsibility. To report a confirmed working session, run `python -B studio/dashboard.py --working "Mira=Checking the board"`. Repeat the flag for multiple people. Reports expire after three minutes. Use `--quiet` to clear them.
 
-Run `python -B studio/dashboard.py --working "Mira=Checking the board"` to report a confirmed session. Repeat the flag for multiple people. Reports expire after three minutes. Use `--quiet` to clear them.
+The generated `Dashboard/index.html`, `Dashboard/data.js` and `Dashboard/snapshot.json` can contain project details and recent handoffs. Keep working copies and private evidence out of public pull requests.
 
-## Operating guide
+</details>
 
-- [Studio structure](STUDIO.md) and [role profiles](studio/ROSTER.md)
-- [Delegation](studio/COMMUNICATION.md) and [session recovery](studio/MEMORY.md)
-- [Development and review](studio/WORKFLOWS.md) and [tool integrations](studio/TOOLS.md)
-- [Example board](studio/board.example.json) and [access policy](studio/access.json)
+## Studio guides
 
-Profiles describe assignments for a compatible agent host. They do not start 27 background processes, install models or grant permissions. A human or producer updates the board. Confirm actual tools, reasoning levels and available slots before dispatch. Geometry tasks require Blender with Astra 6.3 High. The illustrated portraits are original AI-generated fictional characters, stored as three local grids of nine.
+| I want to… | Start here |
+| --- | --- |
+| Choose a specialist or coordinate several agents | [Studio structure](STUDIO.md) · [Delegation](studio/COMMUNICATION.md) |
+| Resume a session or inspect a task | [Shared memory](studio/MEMORY.md) · [Example board](studio/board.example.json) |
+| Check a build before a playtest | [Production and review](studio/WORKFLOWS.md) |
+| Connect an engine or art tool | [Tool setup](studio/TOOLS.md) · [Role permissions](studio/access.json) |
+
+Game tools are separate installs. The included 3D modeling workflow requires Blender and Astra 6.3 High. The illustrated team portraits depict fictional characters and were generated with AI.
+
+## Contributing
+
+[Open an issue](https://github.com/zech-decleene/game-studio/issues/new/choose) for a bug or an idea. For code or documentation changes, fork the repo and follow the [pull request guide](CONTRIBUTING.md). Please use fictional project data in examples and screenshots.
