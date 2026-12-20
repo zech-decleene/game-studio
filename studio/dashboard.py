@@ -5,8 +5,27 @@ import argparse
 import json
 import re
 import time
+from hashlib import sha256
 
-from memory import ROOT, HERE, load, validate
+from memory import ROOT, HERE, load, validate, local
+
+
+def roadmap(index):
+    plan = dict(index.get('roadmap', {}))
+    if 'source' in plan:
+        spec = local(ROOT, index['records'][plan.pop('source')]['source']).read_text(encoding='utf8')
+        entries = re.findall(r'^([0-9]+)\. \*\*(.+?):\*\* (.+)\n +\- Done when: (.+)$', spec, re.M)
+        plan['steps'] = [dict(id=f'M{int(n):02}', title=title, goal=goal, check=check)
+                         for n, title, goal, check in entries]
+    if plan:
+        ids = [s['id'] for s in plan['steps']]
+        if len(ids) != len(set(ids)) or plan['current'] not in ids:
+            raise ValueError('Invalid roadmap or missing current milestone')
+        for step in plan['steps']:
+            risk = plan.get('risks', {}).get(step['id'])
+            if risk and index['records'][risk]['kind'] == 'open':
+                step['risk'] = index['records'][risk]['summary']
+    return plan
 
 
 def produce():
@@ -34,12 +53,13 @@ def produce():
             events.append(dict(time=now, who=who, id=key, state=row['state'], note=row['note']))
     events = events[-80:]
     data = dict(people=profiles, tasks=list(tasks.values()), events=events, updated=now,
-                focus=index['focus'], next=index['next'])
+                focus=index['focus'], next=index['next'], roadmap=roadmap(index))
     js = json.dumps(data, ensure_ascii=False).replace('<', r'\u003c')
     page = (out / 'template.html').read_text(encoding='utf8')
+    version = json.dumps(sha256(page.encode()).hexdigest()[:16])
     for file, content in {
-        'index.html': page.replace('/*SNAPSHOT*/', 'window.snapshot='+js+';'),
-        'data.js': 'window.snapshot='+js+';window.renderStudio?.()',
+        'index.html': page.replace('/*SNAPSHOT*/', 'window.deskVersion='+version+';window.snapshot='+js+';'),
+        'data.js': 'window.snapshot='+js+';if(window.deskVersion!=='+version+'){location.reload()}else{window.renderStudio?.()}',
         'snapshot.json': json.dumps(dict(tasks=tasks, events=events))
     }.items():
         temp = out / (file + '.tmp')
@@ -53,6 +73,7 @@ if __name__ == '__main__':
     parser.add_argument('--watch', action='store_true')
     args = parser.parse_args()
     files = [HERE/p for p in ('ROSTER.md', 'memory.json', 'board.json')] + [ROOT/'Dashboard/template.html']
+    files.extend(ROOT.glob('*spec.md'))
     previous = None
     while True:
         current = [p.stat().st_mtime_ns for p in files]

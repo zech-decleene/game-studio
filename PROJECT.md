@@ -10,6 +10,27 @@ Fill this in for each game. Keep approved project direction here or link to the 
 | Content and evidence | Project-relative locations for editable art, in-engine assets, test fixtures, reports and candidate builds |
 | First milestone | A playable action, an observable result and the environment or device needed to verify it |
 
+## Show the project roadmap
+
+Add a top-level `roadmap` field to the project's `studio/memory.json`. The map stays hidden until you configure it. Use the same milestone prefixes as the task board. Only add IDs to `accepted` after the director signs off.
+
+```json
+{
+  "roadmap": {
+    "project": "Example project",
+    "outcome": "Finish a playable level.",
+    "current": "M01",
+    "accepted": [],
+    "steps": [
+      {"id":"M01","title":"Movement","goal":"Navigate the test room.","check":"Reach the exit on controller."},
+      {"id":"M02","title":"Level","goal":"Complete the course.","check":"The exit triggers the results screen."}
+    ]
+  }
+}
+```
+
+Run `python -B studio/dashboard.py` and open `Dashboard/index.html`. Select a milestone to see its goal, acceptance check and assigned people. An optional `risks` object maps milestone IDs to open memory record IDs.
+
 ## Configure acceptance checks
 
 Edit [studio/project.json](studio/project.json). Each milestone ID maps to its required check labels. Give every task in that milestone the same prefix, such as `M01-INTEGRATE`. Milestone IDs start with an uppercase letter and use uppercase letters and digits. Check labels use lowercase words or digits separated by hyphens. The template adds `integration` and `regression` automatically. Use an empty list for a milestone that only needs those two checks.
