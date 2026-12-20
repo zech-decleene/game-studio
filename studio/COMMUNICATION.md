@@ -8,7 +8,7 @@ Mira is the sole editor of the [active milestone board](board.json). Use [the ex
 
 1. **Find existing work.** Search the board by outcome, then check current files, scripts and prior decisions. If an existing task answers the request, send the owner the missing input or link the result. Reuse the original task ID on rework.
 2. **Delegate an outcome.** A lead proposes a split only when the parts have different outputs or can be independently verified. Mira records a stable ID, short unique deliverable key, owner, reviewer, desired result, write scope, dependencies, relevant references and acceptance check. Use a separate role for review. Leads may do work themselves.
-3. **Reserve before dispatch.** Mira checks live owners and unfinished edits, sets a ready task to active, validates the board and sends the brief only after validation passes. An agent starts on receipt. A queued assignment grants no permission to edit. Include generated outputs, Unity metadata and any exclusive resources such as the shared editor. Directory entries cover their descendants.
+3. **Reserve before dispatch.** Mira checks live owners and unfinished edits, sets a ready task to active, validates the board and sends the brief only after validation passes. An agent starts on receipt. A queued assignment grants no permission to edit. Include generated outputs, asset metadata and any exclusive resources such as the shared editor. Directory entries cover their descendants.
 4. **Coordinate changes.** Only the active owner writes. Everyone else may inspect. If scope must change, stop affected writes, tell Mira, then wait for a revised brief. Before reassignment, Mira confirms the old writer has stopped, checks the diff and transfers the current evidence and next action. Silence never releases a live assignment.
 5. **Review and close.** The owner sends HANDOFF and stops writing. Mira records review and dispatches the reviewer. A failed check returns the same task to its owner with the reproduction. Mira records done after independent verification against the current revision. This closes one task. Milestone acceptance stays with you.
 
@@ -22,7 +22,7 @@ Mira is the sole editor of the [active milestone board](board.json). Use [the ex
 
 Mira can coordinate three other agents at once. Count reviewers and advisers while running. Schedule a short consultation when a slot frees up. If an idle agent holds a needed resource, Mira narrows its reservation after checking that writes have stopped. At session restart reconcile live agents, files and test revisions before resuming.
 
-Use uppercase IDs and project-relative paths. For a shared tool, put a logical reservation such as `_resources/UnityEditor` in the write list. This entry creates no file. To release a blocked task's paths, move them to its note and restore them before reactivation.
+Use uppercase IDs and project-relative paths. For a shared tool, put a logical reservation such as `_resources/SceneEditor` in the write list. This entry creates no file. To release a blocked task's paths, move them to its note and restore them before reactivation.
 
 Declare the owner's [Phase 6 capabilities](TOOLS.md) in `tools` before activating a task. Run `python -B studio/toolchain.py check`. When releasing a reservation on a blocked task, remove the corresponding tool from its declaration until the reservation is restored.
 

@@ -5,7 +5,6 @@ import re
 import sys
 
 HERE = Path(__file__).resolve().parent
-MODELS = {"gpt-6.3-astra", "gpt-6.2-astra", "gpt-6.2-sol", "gpt-6.1-terra"}
 FIELDS = ["Reports to", "Model", "Identity", "Instructions", "Tools", "Automate", "Quality"]
 
 
@@ -31,13 +30,8 @@ def validate(chart, roster):
         fields = dict(line.removeprefix("- ").split(" | ", 1) for line in lines)
         if list(fields) != FIELDS or len(lines) != len(FIELDS) or not all(v.strip() for v in fields.values()):
             raise ValueError(f"{name}: missing, repeated or empty profile field")
-        model, effort = fields["Model"].split(" | ")
-        if model not in MODELS or effort not in {"medium", "high"}:
-            raise ValueError(f"{name}: unexpected model or effort")
-        if ("Modeler" in title or "Blender" in fields["Tools"]) and (
-            "Blender" not in fields["Tools"] or (model, effort) != ("gpt-6.3-astra", "high")
-        ):
-            raise ValueError(f"{name}: modeling requires Blender and Astra 6.3 high")
+        if any(not part.strip() for part in fields["Model"].split("|")):
+            raise ValueError(f"{name}: empty model or effort")
         titles[title] = name
         people[key] = (fields["Reports to"], block)
     missing = expected.keys() - titles.keys()
@@ -70,4 +64,4 @@ if __name__ == "__main__":
         print(roster.split("## Shared instructions\n", 1)[1].split("\n## ", 1)[0].strip())
         print("\n" + people[key][1])
     else:
-        print(f"PASS | {len(people)} profiles | fields, reporting lines, model defaults and Blender assignments")
+        print(f"PASS | {len(people)} profiles | fields, reporting lines, model preferences")

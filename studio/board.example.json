@@ -35,7 +35,7 @@
       "Exports/Panel.fbx"
     ],
     "goal": "Build a right-hinged panel to the dimensions in the layout brief.",
-    "check": "Verify dimensions, right-hand pivot and orientation in Blender with Astra 6.3 High.",
+    "check": "Verify dimensions, right-hand pivot and orientation in the selected asset editor.",
     "note": "Example only. Return export path and validation report for R1."
   }
 ]

@@ -2,6 +2,12 @@
 
 Mira allocates tool access per assignment. [access.json](access.json) lists the maximum planned capabilities of each role. The assignment narrows them to specific files, resources and actions. These are coordination rules checked before dispatch. They do not install tools, change OS permissions, grant network access or sandbox a running agent.
 
+## Optional integrations
+
+Core planning, handoffs, review and dashboard generation work with Python alone. Choose tools that fit your project. The tables below describe supported integrations when available. To use another engine or editor, document its commands in PROJECT.md and add the relevant role capabilities to access.json. Reserve shared resources on the board.
+
+The template installer accepts `--skill blender` and `--skill unity`. Add `--skills-only` to an existing installation. For applicable assignments read the selected skill at `.agents/skills/game-studio-<name>/SKILL.md` relative to the project. These files provide guidance without installing an editor or granting access.
+
 ## Start here
 
 From the project root, use Python 3.11 or newer.
@@ -39,7 +45,7 @@ All 27 roles may inspect relevant images, Git differences and LFS status and use
 | Bea, Ash, Fern | Edit | — | Placement of existing assets and markers |
 | Vera, Max, Quinn, Dex | Inspect, test | — | Independent QA and evidence collection |
 
-These assignments keep routine mesh work with Bruno, Petra, Ren and Gale. Cleo and Rowan can inspect Blender sources. To give either lead a modeling task, Mira must first update the role's capability and verify Blender plus Astra 6.3 High. Every geometry edit, including Python-generated geometry, requires that pairing. A model choice for the agent is independent of an image tool's renderer.
+These assignments keep routine mesh work with Bruno, Petra, Ren and Gale. Cleo and Rowan can inspect Blender sources. To give either lead a modeling task, Mira must first update the role's capability and verify the chosen editor and export workflow.
 
 ### Shared resources
 
@@ -72,13 +78,7 @@ Use the project-relative path corresponding to the same absolute XML file. Check
 
 ## Blender | Cleo and Ren
 
-For a read-only background inventory of a trusted working copy, supply the installed Blender executable and asset paths.
-
-```powershell
-& $Blender --background --factory-startup --disable-autoexec $Asset --python-exit-code 1 --python studio/blender_inventory.py
-```
-
-Omit $Asset to smoke-test the factory scene. The script counts mesh objects, source polygons, negative scales, missing UV layers and empty meshes. It fails on empty mesh objects or a scene without meshes. It never saves. Check dimensions, pivots, normals, seams, poses and in-engine appearance separately. For future export automation, work on a copy, save the editable source and use a repeatable preset. Ren verifies reimport stability. Use rendered evidence for visual claims.
+The optional Blender skill includes a read-only background inventory under its scripts folder. Use the skill for source checks and export handoffs. Compare scale, silhouette and materials against the shared art brief in any asset editor.
 
 ## Git and Git LFS | Mira and Kit
 
@@ -91,11 +91,11 @@ At setup, inspect the actual repository root before initialization. Check existi
 
 ## Claude Code | Mira
 
-Reserve the limited Anthropic allowance for an explicitly requested second opinion. Prefer one narrow question where another model could change the outcome. Check the local CLI help for supported controls at use time. Supply only the relevant, approved excerpt or scoped files. Exclude credentials, private logs and unrelated content. Prefer one read-only invocation, no edits, no shell, no broad MCP access and a short response with evidence. Never automatically retry on a quota error. Route findings to the responsible lead for local verification. Claude is optional and cannot approve a task or milestone.
+Use this optional integration for an explicitly requested second opinion. Prefer one narrow question where another model could change the outcome. Check the local CLI help for supported controls at use time. Supply only the relevant, approved excerpt or scoped files. Exclude credentials, private logs and unrelated content. Prefer one read-only invocation, no edits, no shell, no broad MCP access and a short response with evidence. Never automatically retry on a quota error. Route findings to the responsible lead for local verification. Claude is optional and cannot approve a task or milestone.
 
 ## Image generation | Iris, Cleo and Lina
 
-Use the built-in image tool for requested concepts, references or UI studies. Check whether the assigned session exposes it first. Iris proposes a representative view, Cleo reviews direction and Lina checks UI use at target resolution. Gather the intended view, palette, scale cues, source references and transparency needs once. Ask for variants only when they answer a design question. Use the image tool for edits, preserve transparency and keep approved project outputs in the workspace under versioned names. Record source, intended use and approval state. Automate inventory, filename and dimension checks. No automatic paid API fallback or upload to an outside service.
+Use an available, approved image tool for requested concepts, references or UI studies. Check whether the assigned session exposes it first. Iris proposes a representative view, Cleo reviews direction and Lina checks UI use at target resolution. Gather the intended view, palette, scale cues, source references and transparency needs once. Ask for variants only when they answer a design question. Use the image tool for edits, preserve transparency and keep approved project outputs in the workspace under versioned names. Record source, intended use and approval state. Automate inventory, filename and dimension checks. No automatic paid API fallback or upload to an outside service.
 
 ## MCP connections | verify on every new session
 

@@ -54,6 +54,30 @@ cd ../MyGame
 
 The installer checks for collisions before copying. If you already have an `AGENTS.md`, it leaves your file in place. Merge the [studio instructions](AGENTS.md) into it manually.
 
+### Optional project skills
+
+The board, dashboard and handoffs work without a game engine, 3D editor or specific AI model. Profiles use your host's default model. Record your own stack and any model preferences in [PROJECT.md](PROJECT.md).
+
+| Skill | When to include it |
+| --- | --- |
+| [Blender](skills/game-studio-blender/SKILL.md) | Inspect a mesh with a read-only script, compare it with the art brief and check export scale and pivots. |
+| [Unity](skills/game-studio-unity/SKILL.md) | Coordinate editor access, check asset imports and review test reports. |
+
+Run **one** of these examples from the downloaded Game Studio folder. Replace `../MyGame` with your project path.
+
+```sh
+# Install the studio with Blender guidance
+python -B install.py ../MyGame --skill blender
+
+# Add Unity guidance to an existing installation
+python -B install.py ../MyGame --skills-only --skill unity
+
+# Enable both in this extracted template
+python -B install.py . --skills-only --skill blender --skill unity
+```
+
+The installer copies selected skills into the project's `.agents/skills/` folder. It leaves installed tools, global settings and permissions alone. If your host lacks project skill discovery, point it to the selected `SKILL.md` for relevant tasks. Other toolchains can use the same [art brief](studio/ART_BRIEF.md) and review process.
+
 ### 2. Plan your first playable milestone
 
 Fill in [PROJECT.md](PROJECT.md) with the game idea, engine, target device and one action you can playtest. The guide includes a sample roadmap for [studio/memory.json](studio/memory.json), acceptance checks for [studio/project.json](studio/project.json) and an optional gallery for the **Art** tab.
@@ -94,7 +118,7 @@ The generated `Dashboard/index.html`, `Dashboard/data.js` and `Dashboard/snapsho
 | Check a build before a playtest | [Production and review](studio/WORKFLOWS.md) |
 | Connect an engine or art tool | [Tool setup](studio/TOOLS.md) · [Role permissions](studio/access.json) |
 
-Game tools are separate installs. The included 3D modeling workflow requires Blender and Astra 6.3 High. The illustrated team portraits depict fictional characters and were generated with AI.
+The illustrated team portraits depict fictional characters and were generated with AI.
 
 ## Contributing
 

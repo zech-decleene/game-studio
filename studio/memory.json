@@ -11,7 +11,7 @@
     },
     "D02": {
       "kind": "decision",
-      "summary": "All 3D modeling requires Blender and gpt-6.3-astra high, including generated meshes.",
+      "summary": "Use the project’s approved tools, visual references and scale for asset work.",
       "source": "studio/ROSTER.md"
     },
     "D03": {
@@ -61,8 +61,8 @@
     },
     "U09": {
       "kind": "reuse",
-      "summary": "Read-only Blender background mesh inventory. See Phase 6 for invocation.",
-      "source": "studio/blender_inventory.py"
+      "summary": "Shared asset brief for consistent art direction and review.",
+      "source": "studio/ART_BRIEF.md"
     }
   }
 }

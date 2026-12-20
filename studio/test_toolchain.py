@@ -29,6 +29,13 @@ class ToolchainTests(unittest.TestCase):
         self.assertNotIn("claude-consult", self.matrix["petra"])
         self.assertNotIn("unity-mcp-edit", self.matrix["max"])
 
+    def test_project_model_preference(self):
+        roster = (HERE / "ROSTER.md").read_text(encoding="utf8")
+        people = validate((ROOT / "STUDIO.md").read_text(encoding="utf8"),
+                          roster.replace("Host default", "Custom model | local"))
+        matrix = permissions(people, json.loads((HERE / "access.json").read_text()))
+        inspect_task(self.petra, matrix)
+
     def test_model_assignment(self):
         self.petra["owner"] = "Bea"
         with self.assertRaisesRegex(ValueError, "lacks"):

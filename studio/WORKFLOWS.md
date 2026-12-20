@@ -6,7 +6,7 @@ Mira runs one milestone per session. A task can finish while the milestone remai
 
 Mira checks [memory](MEMORY.md), searches for reusable work and reads the exact acceptance line in the build spec linked in [PROJECT.md](../PROJECT.md). Ellis gives the team a player action and an observable result. Vera turns that into checks before inspecting the implementation. Inez identifies host state, client requests, tuning fields, events, test fixtures and the smallest useful integration point. Cleo and Rowan flag visual references, placement and dimensions where relevant.
 
-Use the [existing board](board.json) and [message protocol](COMMUNICATION.md). Prefix IDs with the milestone, for example M01-INTERACTION. Include the owner, reviewer, exact write scope, prerequisite IDs, acceptance check and relevant decision IDs. Reserve shared tools such as `_resources/UnityEditor`. Split tasks when two outputs can be reviewed separately. Keep at most three other agents live, including reviewers.
+Use the [existing board](board.json) and [message protocol](COMMUNICATION.md). Prefix IDs with the milestone, for example M01-INTERACTION. Include the owner, reviewer, exact write scope, prerequisite IDs, acceptance check and relevant decision IDs. Reserve shared tools such as `_resources/SceneEditor`. Split tasks when two outputs can be reviewed separately. Keep at most three other agents live, including reviewers.
 
 | Board state | Who acts | Exit condition |
 | --- | --- | --- |
@@ -34,9 +34,9 @@ A failed review returns the same ID to active when resources permit. Before reop
 | --- | --- | --- |
 | Request | World or Design | Search existing kits. Give Cleo a player-facing purpose, dimensions, camera distance, pivot, interaction clearance and reference. |
 | Direction | Cleo and Iris | Choose a representative silhouette and materials. Bring genuinely new visual direction to the director before producing a set. |
-| Make | Bruno or Petra | Use Blender with Astra 6.3 High for all geometry, including scripted generation. Keep editable source, export, provenance, units and repeatable export instructions together. |
+| Make | Bruno or Petra | Follow the [shared art brief](ART_BRIEF.md) and the approved project toolchain. Keep editable source, export, provenance, units and repeatable export instructions together. |
 | Validate | Modeler then Cleo | Batch-check scale, origins, transforms, normals, material slots and geometry counts. Compare fixed views against the brief. Record visible defects separately from numeric checks. |
-| Import | Ren | Check Unity orientation, PBR materials, pivots, motion, visual cost and reimport stability. Engineering owns colliders and gameplay state. Preserve existing references and metadata. |
+| Import | Ren | Check engine orientation, PBR materials, pivots, motion, visual cost and reimport stability. Engineering owns colliders and gameplay state. Preserve existing references and metadata. |
 | Place and test | World and QA | One scene writer places the approved prefab. Check visibility, traversal clearance and collision on the integrated build. Return source defects to the modeler. |
 
 For UI, Lina supplies focus paths and captures at target resolutions. Dex verifies gamepad navigation. For effects, Echo supplies source records and event mappings. Test repeated triggers, cancellation and listening distance. For procedural poses, Ren tests interrupted transitions and remote players. Keep evidence proportional to the asset. A UI change does not need a mesh audit.
@@ -47,7 +47,7 @@ Mira assigns someone who did not author the change. If a lead implemented it, ap
 
 | Review pass | What the reviewer verifies |
 | --- | --- |
-| Scope | Inspect the diff against the known baseline. Check generated files, Unity metadata, unrelated edits and asset provenance. |
+| Scope | Inspect the diff against the known baseline. Check generated files, asset metadata, unrelated edits and asset provenance. |
 | Correctness | Follow one example end to end. Inspect authority, validation, duplicate requests, disconnects, timing, cleanup and persistence where relevant. |
 | Maintainability | Look for duplicate utilities, hidden setup, hard-coded tuning, dependencies on editor state and unclear component ownership. |
 | Verification | Rerun the relevant command independently. Look for a test that would still pass with the bug present. Inspect the result in context for visual or audio changes. |

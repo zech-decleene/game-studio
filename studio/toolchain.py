@@ -22,8 +22,6 @@ def permissions(people, rules):
         for name in people if names == "*" else names.lower().split():
             if name not in people:
                 raise ValueError(f"Unknown role {name}")
-            if action == "blender-model" and "- Model | gpt-6.3-astra | high" not in people[name][1]:
-                raise ValueError(f"{name} needs Astra 6.3 high for modeling")
             matrix[name].add(action)
     for name, actions in matrix.items():
         if "unity-read" in actions:

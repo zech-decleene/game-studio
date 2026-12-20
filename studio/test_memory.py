@@ -19,7 +19,7 @@ class MemoryTests(unittest.TestCase):
         self.studio.mkdir()
         for name in ("STUDIO.md", "PROJECT.md", "studio/ROSTER.md", "studio/roster.py", "studio/board.py",
                      "studio/memory.py", "studio/memory.json", "studio/WORKFLOWS.md", "studio/review.py",
-                     "studio/TOOLS.md", "studio/toolchain.py", "studio/blender_inventory.py"):
+                     "studio/TOOLS.md", "studio/toolchain.py", "studio/ART_BRIEF.md"):
             shutil.copyfile(ROOT / name, self.root / name)
         self.board = self.studio / "board.json"
         rows = read(ROOT / "studio/board.example.json")

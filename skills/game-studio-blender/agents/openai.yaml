@@ -1,0 +1,4 @@
+interface:
+  display_name: "Game Studio Blender"
+  short_description: "Inspect Blender assets against a shared art brief"
+  default_prompt: "Use $game-studio-blender to check my prop against our art brief."

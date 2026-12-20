@@ -1,0 +1,4 @@
+interface:
+  display_name: "Game Studio Unity"
+  short_description: "Check Unity imports and collect test evidence"
+  default_prompt: "Use $game-studio-unity to verify my prop import and run the relevant tests."

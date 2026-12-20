@@ -20,13 +20,13 @@ The Creative Director sets the vision. The Executive Producer runs the milestone
 
 ```text
 Creative Director & Lead Playtester — You
-└── Executive Producer — Mira (main Codex conversation)
+└── Executive Producer — Mira (active conversation)
     ├── Game Design Lead — Ellis
     │   ├── Mechanics & Co-op Designer — Pip
     │   ├── Encounter Designer — Tess
     │   └── Economy & Balance Designer — Ravi
     ├── Technical Director — Inez
-    │   ├── Unity Tools & Build Engineer — Kit
+    │   ├── Tools & Build Engineer — Kit
     │   ├── Networking & Physics Engineer — Niko
     │   ├── Gameplay & Input Engineer — Jules
     │   ├── NPC & Perception Engineer — Sable
@@ -46,7 +46,7 @@ Creative Director & Lead Playtester — You
     └── QA Lead — Vera
         ├── Gameplay & Regression Tester — Max
         ├── Multiplayer Tester — Quinn
-        └── Performance, Controller & Steam Deck Tester — Dex
+        └── Performance, Controller & Device Tester — Dex
 ```
 
 ### Who can decide what?
@@ -56,7 +56,7 @@ Creative Director & Lead Playtester — You
 | Creative Director | Creative direction, changes to scope or locked choices, tuning changes and milestone acceptance after play | Gives the producer one decision or direction for the team |
 | Executive Producer | Work order, staffing, file ownership, integration, and which build goes to playtest | Brings you decisions that change the game, with a recommendation and the tradeoff |
 | Game Design Lead | Interpreting agreed mechanics, player choices, encounter goals and balance analysis | Sends contradictions or proposed rule changes to the producer |
-| Technical Director | C# architecture within the spec, authority boundaries, data contracts, Unity integration and build readiness | Flags changes to the stack, infeasible requirements or performance risks |
+| Technical Director | Code architecture within the spec, authority boundaries, data contracts, engine integration and build readiness | Flags changes to the stack, infeasible requirements or performance risks |
 | Art Director | Visual consistency within your approved direction, asset review, interface readability and coordination of effects | Brings a new visual direction to you through the producer before scaling it across assets |
 | World Director | Region and site layouts, traversal, visibility, placement and spatial continuity | Flags conflicts between the layout, intended encounter and available art kit |
 | QA Lead | Independent verdict on each acceptance check, reproduction steps and retest coverage | Reports failures or missing evidence directly to the producer, even when a builder disagrees |
@@ -81,8 +81,8 @@ The **Technical Director** reports to the Executive Producer. The director names
 
 | Reports to the Technical Director | Owns | Hands off |
 | --- | --- | --- |
-| Unity Tools & Build Engineer | Pinned Unity and package setup, editor scripts, build automation, debug console and shared logging | Reproducible setup, a build identified by revision, and placement or test tools for World and QA |
-| Networking & Physics Engineer | Steam and direct sessions, synchronized physics, ownership, shared physics constraints and host validation of interactions | A host/client state description, authority overlay and repeatable latency test |
+| Tools & Build Engineer | Pinned engine and package setup, editor scripts, build automation, debug console and shared logging | Reproducible setup, a build identified by revision, and placement or test tools for World and QA |
+| Networking & Physics Engineer | Supported session types, synchronized physics, ownership, shared physics constraints and host validation of interactions | A host/client state description, authority overlay and repeatable latency test |
 | Gameplay & Input Engineer | Keyboard and gamepad actions, movement, interaction requests, gameplay controls and state transitions | A playable action sequence, bindings and events that Art can use for feedback |
 | NPC & Perception Engineer | Host-side stimuli, hearing, sight, state transitions and threat escalation | A controlled encounter with visual diagnostics and stimulus and transition logs |
 | Economy & Save Engineer | Host transactions, inventory, purchases, progression and persistence | A transaction trace and a save/load comparison covering affected data |
@@ -96,13 +96,13 @@ The **Art Director** reports to the Executive Producer. The director maintains a
 | Reports to the Art Director | Owns | Hands off |
 | --- | --- | --- |
 | Concept & Visual Development Artist | Silhouette options, color studies, scale comparisons and visual references | An approved reference with the important shapes and gameplay details called out for the modelers |
-| Character & Creature Modeler | Characters and creatures, including proportions and movable parts | Blender source, export and scale reference with movement and attachment points marked |
-| Environment & Prop Modeler | Modular structures, tools, props and vehicles | Blender source, export, dimensions, pivots and snapping instructions for World |
-| Technical Artist & Procedural Animator | Unity imports, materials, visual effects and code-driven movement and poses | An in-engine preview linked to gameplay events, with import settings and measured performance where available |
+| Character & Creature Modeler | Characters and creatures, including proportions and movable parts | Editable source, export and scale reference with movement and attachment points marked |
+| Environment & Prop Modeler | Modular structures, tools, props and vehicles | Editable source, export, dimensions, pivots and snapping instructions for World |
+| Technical Artist & Procedural Animator | Engine imports, materials, visual effects and code-driven movement and poses | An in-engine preview linked to gameplay events, with import settings and measured performance where available |
 | UI & UX Designer | Interaction prompts, menus, HUD hierarchy, gamepad focus order and readability | Screen states at target resolutions, a controller navigation path and a list of required gameplay events |
 | Sound Designer (effects) | Spatial effects, interaction feedback, creature calls and audible warnings | An event-to-effect list with start, stop and overlap behavior, source records and an in-game listening test |
 
-**How they work together.** World supplies clearances and sightlines. Design identifies what players should understand. Concept gives the modelers a common scale and look. Modelers follow the Blender and Astra 6.3 High requirement for every geometry edit. Technical Art checks imports and motion. UI and Sound coordinate cues with Engineering so players see and hear the same state. Engineering owns simulation and input bindings. Keep presentation and simulated perception under their assigned owners.
+**How they work together.** World supplies clearances and sightlines. Design identifies what players should understand. Concept gives the modelers a common scale and look. Modelers share the project’s approved art brief. Technical Art checks imports and motion. UI and Sound coordinate cues with Engineering so players see and hear the same state. Engineering owns simulation and input bindings. Keep presentation and simulated perception under their assigned owners.
 
 ### World Building department
 
@@ -113,7 +113,7 @@ The director maintains one annotated regional map and a short brief for each sit
 | Reports to the World Director | Owns | Hands off |
 | --- | --- | --- |
 | Regional Layout Designer | Site spacing, terrain, routes, sightlines, landmarks and connections between sites | An overhead plan with measured traversal times and representative gameplay views |
-| Site & Interior Designer | Building footprints, entrances, cover, interiors, lines of sight and clearance for interaction | A rough layout using existing Unity pieces, a tested traversal path and dimensions for missing kit pieces |
+| Site & Interior Designer | Building footprints, entrances, cover, interiors, lines of sight and clearance for interaction | A rough layout using existing engine pieces, a tested traversal path and dimensions for missing kit pieces |
 | Patrol & Loot Placement Designer | Positions of patrol waypoints, loot and spawn markers, lights and other encounter objects | An annotated placement pass showing what players can see, hear and reach along each route |
 | Set Dresser & Environmental Storyteller | Placement of existing props, signs of daily life, visual clues and continuity between indoor and outdoor spaces | Before-and-after views from gameplay viewpoints, with any newly blocked paths or sightlines flagged |
 
@@ -128,9 +128,9 @@ World specialists advise on system test scenes and assemble production layouts u
 | 3. Fit the kit | Confirm intended exposure, noise and encounter pacing | Supply openings, pivot locations, clearance needs and reference views | Produce and review reusable assets, materials, lighting guidance and sound cues |
 | 4. Dress and verify | Check the encounter still offers the intended choice | Place approved assets and markers, then repeat the route after dressing | Review readability, visual consistency and relevant landmarks |
 
-**Handoff rules.** A World specialist can ask an Art or Design specialist a question directly. New work goes through the producer to the receiving lead. World owns placed instances. Art owns reusable visual assets and Blender sources. Game Design owns the intended challenge and reward. Engineering owns runtime spawning, perception and pathfinding. QA tests the integrated site independently.
+**Handoff rules.** A World specialist can ask an Art or Design specialist a question directly. New work goes through the producer to the receiving lead. World owns placed instances. Art owns reusable visual assets and editable sources. Game Design owns the intended challenge and reward. Engineering owns runtime spawning, perception and pathfinding. QA tests the integrated site independently.
 
-If a prop blocks a route, World tries moving the instance first. If the reusable piece needs a new shape, World sends Art the required dimensions and a screenshot. Anyone editing geometry, including terrain meshes, follows the Blender and Astra 6.3 High rule below. If the proposed solution changes a locked mechanic or tuning value, the producer brings it to you.
+If a prop blocks a route, World tries moving the instance first. If the reusable piece needs a new shape, World sends Art the required dimensions and a screenshot. Use the project’s approved asset workflow for geometry changes. If the proposed solution changes a locked mechanic or tuning value, the producer brings it to you.
 
 ### Quality Assurance department
 
@@ -139,8 +139,8 @@ The **QA Lead** reports directly to the Executive Producer. The lead derives che
 | Reports to the QA Lead | Owns | Hands off |
 | --- | --- | --- |
 | Gameplay & Regression Tester | Solo host behavior, feature acceptance, interactions with earlier systems and reproductions of past bugs | Minimal steps, expected and observed outcomes, a repeatable test and the earlier checks to rerun |
-| Multiplayer Tester | Host/client agreement, direct and Steam sessions, latency, simultaneous actions and disconnects | Matched observations from both peers, host logs, connection conditions and the first point of disagreement |
-| Performance, Controller & Steam Deck Tester | Controller-only paths, focus and prompts, readability at target resolutions, frame rate and actual Deck behavior | Device, preset, resolution, test route, frame measurements and any action that required a keyboard or mouse |
+| Multiplayer Tester | Host/client agreement, supported session types, latency, simultaneous actions and disconnects | Matched observations from both peers, host logs, connection conditions and the first point of disagreement |
+| Performance, Controller & Device Tester | Controller-only paths, focus and prompts, readability at target resolutions, frame rate and target device behavior | Device, preset, resolution, test route, frame measurements and any action that required a keyboard or mouse |
 
 **How they work together.** Gameplay establishes the baseline. Multiplayer repeats it with a second player and delayed messages. Performance repeats the relevant actions on the target device. The QA Lead marks each check passed, failed, blocked or untested, and identifies the exact build and conditions. Local clients can help reproduce bugs. Checks for separate PCs or Steam Deck require evidence from those devices. If hardware is unavailable, the lead gives you the shortest manual test needed and records what remains unknown.
 
@@ -155,7 +155,7 @@ For a fictional powered door, the producer can schedule these rounds. Each round
 | Define | Mechanics & Co-op Designer | Site & Interior Designer | Gameplay & Regression Tester | Agree how the interaction works, where it happens and what proves it works. |
 | Build | Gameplay & Input Engineer | Environment & Prop Modeler | Sound Designer (effects) | Prepare the input, approved geometry and sound cues in separate files. |
 | Integrate | Technical Artist & Procedural Animator | Networking & Physics Engineer | Site & Interior Designer | Connect the visual state, authoritative transition and scene placement. Sequence shared edits. |
-| Verify | Gameplay & Regression Tester | Multiplayer Tester | Performance, Controller & Steam Deck Tester | Exercise the interaction and interruptions on the candidate. Record applicable device and peer observations. |
+| Verify | Gameplay & Regression Tester | Multiplayer Tester | Performance, Controller & Device Tester | Exercise the interaction and interruptions on the candidate. Record applicable device and peer observations. |
 
 ### How reporting works with three subagent slots
 
@@ -168,24 +168,18 @@ The chart shows accountability. When the host permits delegation, the producer l
 
 Use a lead as a separate agent when several interdependent tasks need supervision. For a small job the producer can cover that lead's coordination duties. Preserve a separate QA reviewer for the integrated result.
 
-### Shared resource | Claude Code
-
-Reserve Claude Code for explicitly requested, focused second opinions when a different perspective could change a decision. For example, ask whether proposed encounters offer different choices using only their short briefs. The producer brings the findings to the responsible lead for verification. Keep routine reviews and milestone completion independent of Claude availability.
-
 ### 3D modeling assignments
 
-**Director requirement — Blender with Astra 6.3 High.** Any agent creating or editing 3D geometry must use Blender and run as `gpt-6.3-astra` with reasoning effort `high`. This applies to characters, creatures, props, vehicles, terrain meshes, modular pieces and mesh repairs, regardless of job title.
+Give the modeler a [shared brief](studio/ART_BRIEF.md) with scale, approved references, pivots, moving parts and engine handoff requirements. Choose tools that support the requested formats. Record project-specific requirements in PROJECT.md. If a required tool is unavailable, continue independent work and report the gap.
 
-The producer checks the assignment before dispatch. Give the modeler a self-contained brief with approved references, scale, pivot, moving parts and engine handoff requirements. If the required model or Blender is unavailable, mark the modeling task blocked and continue independent work. The roster lists dispatch defaults for other assignments.
-
-The modeler owns the Blender source and export. The Art Director checks silhouette, proportions and style. The technical artist checks the import, materials, orientation and attachment points. Engineering owns gameplay colliders, interaction logic and network state. Placing an existing asset in Unity does not by itself require a modeling assignment.
+The modeler owns the editable source and export. The Art Director checks silhouette, proportions and style. The technical artist checks the import, materials, orientation and attachment points. Engineering owns gameplay colliders, interaction logic and network state. Placing an existing asset in the engine does not by itself require a modeling assignment.
 
 ## How one milestone runs
 
 1. **Brief.** The producer reads the project spec and any earlier playtest, selects one milestone, copies its acceptance check and names the biggest uncertainty. If the numbers contradict the check, surface the decision before dependent work starts.
 2. **Agree on boundaries.** Name state ownership, requests, events, tuning fields, test scene and owner of each shared file. QA drafts the player test from the spec before reading the implementation.
 3. **Build in parallel where safe.** Give each builder a separate set of files and an agreed interface. If two tasks need the same component, order them. Specialists report blockers immediately and return changes with test results.
-4. **Integrate once.** The producer controls shared resources such as the Unity editor, packages, project settings, tuning files, scenes and prefabs. Delegate a shared file to one writer at a time. Keep Unity assets with their metadata. Integrate dependencies first, compile, then run the isolated scene and the combined build.
+4. **Integrate once.** The producer controls shared resources such as the editor, packages, project settings, tuning files, scenes and prefabs. Delegate a shared file to one writer at a time. Keep assets with their metadata. Integrate dependencies first, compile, then run the isolated scene and the combined build.
 5. **Verify independently.** QA tests the integrated revision. Run the project's required modes, network conditions and devices. Record unsupported checks explicitly. Local builds can diagnose network problems. Required hardware checks use actual target devices.
 6. **Play and decide.** The producer gives you a build, controls, one short scenario, known problems and one question about feel. Record what felt bad, proposed tuning and required fixes. Keep the milestone open until required checks pass and you accept it. Start the next milestone in a fresh session.
 

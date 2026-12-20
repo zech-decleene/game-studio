@@ -10,6 +10,10 @@ Fill this in for each game. Keep approved project direction here or link to the 
 | Content and evidence | Project-relative locations for editable art, in-engine assets, test fixtures, reports and candidate builds |
 | First milestone | A playable action, an observable result and the environment or device needed to verify it |
 
+## Choose your tools
+
+Record the engine, asset formats, available editors and verification commands here. Include any model preferences your agent host supports. Leave unused integrations out of the plan. For installed project skills, record the relevant paths under `.agents/skills/` and check actual capabilities before dispatch. See [tool access](studio/TOOLS.md).
+
 ## Show the project roadmap
 
 Add a top-level `roadmap` field to the project's `studio/memory.json`. The map stays hidden until you configure it. Use the same milestone prefixes as the task board. Only add IDs to `accepted` after the director signs off.
