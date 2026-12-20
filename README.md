@@ -6,6 +6,8 @@ A portable, project-local team of 27 named agent profiles for building games. Mi
 | --- | --- | --- |
 | ![Team portraits 1](Dashboard/crew0.png) | ![Team portraits 2](Dashboard/crew1.png) | ![Team portraits 3](Dashboard/crew2.png) |
 
+Found a problem or have an idea? [Report a bug or suggest an improvement](https://github.com/zech-decleene/game-studio/issues/new/choose). [Pull requests are welcome](CONTRIBUTING.md).
+
 ## Start a project
 
 Use Python 3.11 or later. The studio utilities use the standard library. Game tools such as Unity and Blender are separate installs.
@@ -23,6 +25,12 @@ python -B studio/dashboard.py --watch
 ```
 
 The dashboard shows recorded assignments, handoffs and reviewer activity. Select a row for the agent's profile. The watcher reads local files and starts no server. It retains the latest 80 observed changes in Dashboard/snapshot.json. Keep project snapshots and local evidence private. The shipped example view starts with an empty board.
+
+## Sidebar dashboard
+
+**Overview** shows the current focus, open work, reviewers and recent handoffs. Select a task to see the people involved. **Roadmap** separates closed tasks from director approval. **Team** filters the roster by department and assignment. **Art** opens local previews and source files. [Configure the roadmap and gallery](PROJECT.md).
+
+Run `python -B studio/dashboard.py --working "Mira=Checking the board"` to report a confirmed session. Repeat the flag for multiple people. Reports expire after three minutes. Use `--quiet` to clear them.
 
 ## Operating guide
 

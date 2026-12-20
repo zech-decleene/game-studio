@@ -1,4 +1,4 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Game Studio • Studio desk</title>
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Game Studio • Studio</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f4f5ef;color:#1b342e;font:14px/1.5 "Segoe UI",Arial,sans-serif}
 header{background:#102d28;color:white}main,.nav{width:min(1440px,94%);margin:auto}.nav,.bar,.person,.line,.badge,.links{display:flex;align-items:center;gap:12px}.nav{height:68px}.brand{font-weight:700;font-size:18px;letter-spacing:-.4px}.mono,small,.pill,th{font:600 11px/1.5 Consolas,monospace;letter-spacing:.7px;text-transform:uppercase}small{color:#60796e}.nav .mono{color:#c3eaae;margin-left:auto}h1,h2,p{margin:0}h1{font-size:clamp(28px,4vw,46px);letter-spacing:-1.6px;line-height:1.2;margin:6px 0}h2{font-size:20px;letter-spacing:-.65px}p{color:#61726c}.headline{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;flex-wrap:wrap;padding:30px 0 24px}.meter{min-width:245px}.bar{justify-content:space-between}.steps{display:flex;gap:4px;margin-top:9px}.steps i{height:7px;background:#dce2d9;border-radius:4px;flex:1}.steps .done{background:#218364}.steps .active,.steps .review{background:#f1af4b}
@@ -8,73 +8,314 @@ header{background:#102d28;color:white}main,.nav{width:min(1440px,94%);margin:aut
  .badge{display:block;min-width:46px;width:46px;height:46px;border-radius:50%;background-size:300% 300%;box-shadow:inset 0 0 0 1px #0001}.details .badge{float:left;margin:0 20px 4px 0;width:106px;height:106px;border-radius:23px} .line .badge{min-width:31px;width:31px;height:31px} @media(max-width:680px){.person{display:block}.badge{width:35px;min-width:35px;height:35px}.details .badge{width:76px;height:76px}}</style>
 <style>
 .headline{padding:19px 0 14px}.headline h1{font-size:32px}.atlas{padding:22px 24px;background:#153c35;color:#fff;border:0;position:relative}.atlas small{color:#bbe4b9}.atlas h2{margin:3px 0 5px;font-size:clamp(18px,2vw,24px);line-height:1.24;font-weight:600}.rail{display:flex;overflow-x:auto;padding:14px 0;scrollbar-color:#71998f #153c35;scrollbar-width:thin}
-.rail button{border:0;flex:1;position:relative;background:none;padding:4px 1px;min-width:92px;color:#c2d9d2;font-size:12px;line-height:1.2;display:flex;align-items:center;gap:7px;flex-direction:column}
-.rail button:before,.rail button:after{content:"";position:absolute;top:21px;height:2px;background:#497069;width:calc(50% - 19px);left:0}.rail button:after{left:calc(50% + 19px)}.rail button:first-child:before,.rail button:last-child:after{display:none}
-.rail b{border-radius:50%;border:1px solid #76978d;width:36px;height:36px;display:grid;place-items:center;font:600 13px Consolas,monospace}
-.rail button[data-now=true] b{background:#caf391;color:#16392d;border-color:#caf391}.rail button:hover b,.rail [aria-pressed=true] b{box-shadow:0 0 0 3px #ffffff52}.rail button[aria-pressed=true]{color:#fff;font-weight:700}.rail .risk b{border-color:#ffb274;color:#ffc38c}.rail button[data-passed=true] b{background:#38856e}
-.plan{display:grid;grid-template-columns:minmax(0,1fr) minmax(230px,32%);gap:22px;padding-top:14px;border-top:1px solid #42685d}.plan p{color:#dcece5}.plan h3{margin:2px 0;font-size:18px}.plan .warning{color:#ffcd96;margin-top:6px}.chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}.chips button,.atlas .now{font-size:12px;padding:6px 10px;background:#244f45;border:1px solid #53796f;color:#fff}.chips button:hover,.atlas .now:hover{background:#356958}.chips span{margin-left:6px}.atlas .now{white-space:nowrap}.atlas .now[hidden]{display:none}
-@media(max-width:720px){.plan{grid-template-columns:1fr;gap:12px}.atlas{padding:16px}.rail button{min-width:90px}.headline h1{font-size:25px}.headline{gap:8px}}
+.activity{padding:18px 22px;margin-bottom:16px}.activity h2{font-size:20px}.activity .bar{justify-content:space-between;flex-wrap:wrap}.activity p{margin:6px 0 0}.owners{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:12px;margin-top:14px}.owners button{text-align:left;display:flex;flex-direction:column;gap:7px;background:#f7faf5;padding:14px}.owners .person{width:100%}.owners .pill{margin-left:auto}.owners button:hover{border-color:#659479}.owners span.note{font-size:13px;line-height:1.45;color:#456158}.owners b{font-size:14px}.activity .live{color:#186746}
+.activity{padding:12px 20px}.activity h2{font-size:16px}.activity #upnext{font-size:13px}.activity .owners:empty{display:none}
+.flow{padding:20px 24px}.flow .bar{flex-wrap:wrap}.flow h2{font-size:23px}.flow .countdown{color:#194d3b;font-weight:700;font-size:17px;background:#edf6e6;border-radius:10px;padding:9px 15px}.flow .countdown b{font-size:24px;vertical-align:middle}
+.route{display:grid;grid-template-columns:minmax(200px,1.6fr) minmax(145px,1fr) 24px minmax(145px,1fr) 24px minmax(145px,.92fr);align-items:center;gap:9px;padding:12px 0;border-bottom:1px solid #e2eae3}.route .person{display:flex;gap:9px}.route .badge,.handover .badge{min-width:36px;width:36px;height:36px}.route .person strong{font-size:14px}.route .person small{display:block;font-size:10px;letter-spacing:.25px}.route .person,.receipt{border-radius:10px;padding:9px;min-height:58px}.route .done small{color:#21604b}.route .review small{color:#7d510c}.route .blocked small{color:#972e1f}.route .queued small{color:#475682}.route .idle,.receipt{background:#f3f5f2;color:#5d6d63}.route .arrow{font-size:21px;text-align:center;color:#9baaa4}.arrow.passed{color:#17835d}.receipt{display:grid;align-content:center;font-size:13px}.receipt.done{background:#e3f2ed;color:#236551}.route summary{margin:0;font-weight:600;font-size:14px}.route details p{font-size:13px;margin:6px 0}.route .reason{margin-top:4px;font-size:12px;color:#9f4027}.route .reason.wait{color:#475682}.flowhead{padding:14px 0 6px}.flow .brief{margin:8px 0 2px;font-size:14px}.handover{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:#173f35;color:white;padding:14px 18px;border-radius:12px;margin-top:16px}.handover p{color:#deebdd;font-size:13px}.handover .pill{margin-left:auto}.formula{font-size:12px;margin-top:10px}
+@media(max-width:900px){.flow{padding:16px}.flowhead{display:none}.route{grid-template-columns:minmax(0,1fr) 20px minmax(0,1fr)}.route details,.route .receipt{grid-column:1/-1}.route .receipt{min-height:0;padding:5px 10px}.route .arrow:nth-child(5){display:none}.route .person{flex-wrap:wrap}.route .person small{white-space:normal}.route .person div{min-width:0}.route .person strong{overflow-wrap:anywhere}.handover .pill{margin-left:0}}
+.departments,.genres,.viewerNav{display:flex;gap:7px;flex-wrap:wrap}
+.departments{padding-top:20px}
+.departments button,.genres button{border-radius:24px;padding:9px 15px;font-weight:600}
+.departments [aria-pressed=true],.genres [aria-pressed=true]{background:#143c32;color:#d8ffae;border-color:#143c32}
+.galleryGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(290px,100%),1fr));gap:16px;margin:18px 0 30px}
+.galleryGrid button{overflow:hidden;padding:0;text-align:left;border-radius:15px;white-space:normal;height:auto}
+.galleryGrid img{width:100%;aspect-ratio:16/10;object-fit:contain;display:block;background:#e4eae3}
+.galleryGrid b,.galleryGrid span,.galleryGrid small{display:block;margin:0 15px}
+.galleryGrid small{margin-top:12px}.galleryGrid b{font-size:17px;margin-top:4px}.galleryGrid span{margin-bottom:13px;color:#60796e}
+#viewer{width:min(1100px,96vw);background:#102d28;color:white;border:0;padding:16px;border-radius:16px}
+#viewer::backdrop{background:#081811db}
+#viewer button{color:#143c32}#viewer button:hover{background:#d8ffae}
+.galleryGrid button:hover small,.galleryGrid button:hover span{color:#d8ffae}
+#viewer img{width:100%;height:65vh;object-fit:contain;margin:10px 0;background:#091f1b}
+#viewer a,#viewer small{color:#c4f294;margin-right:14px}
+#viewer .bar,#collection .bar{flex-wrap:wrap}
+body{background:#f5f5ef;overflow-wrap:anywhere}
+main,.nav{width:min(1060px,93%)}
+header{background:#12352e}
+.nav{height:52px;gap:9px}
+.brand{font-size:17px}
+#tabs{display:flex;position:sticky;top:0;background:#f5f5ef;z-index:2;margin-bottom:14px;border-bottom:1px solid #d8dfd6}
+#tabs button{flex:1;background:none;border:0;border-radius:0;padding:11px 2px;font-size:13px;font-weight:600;color:#566f65;border-bottom:3px solid transparent}
+#tabs button[aria-pressed=true],#tabs button:hover{color:#13553d;border-color:#248258}
+section{border-radius:14px;margin-bottom:14px}
+.cover{background:radial-gradient(circle at 88% 20%,#356f59,transparent 65%),#133b32;color:white;padding:18px;min-height:120px;display:flex;flex-direction:column;justify-content:flex-end;background-size:cover;background-position:50% 68%}
+.cover small{color:#dcffab;text-shadow:0 1px 3px black}
+.cover h1{font-size:clamp(25px,5vw,38px);letter-spacing:-1px;margin:3px 0 0}
+#progress{padding:14px 16px}
+#progress p{font-size:13px;color:#41574f;margin-top:10px}
+#progress small{display:block;margin-top:12px}
+.track{display:flex;gap:2px;border-radius:5px;overflow:hidden;margin:9px 0 6px}
+.track i{height:7px}
+.track .done{background:#21916b}.track .active{background:#5593cf}.track .review{background:#efb54c}.track .blocked{background:#df644b}.track .queued{background:#bcc8cd}
+.stats{font-size:12px;color:#52695f}
+.activity{background:none;border:0;padding:0}
+.activity h2{font-size:19px}
+#running{font-size:12px;color:#536b60}
+.owners{grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr));margin-top:10px}
+.owners button{background:white;border-radius:13px;gap:6px;justify-content:flex-start}
+.owners button:hover{background:#fafff6;color:inherit}
+.owners .person{display:flex;gap:9px}
+.owners .badge{width:39px;min-width:39px;height:39px}
+.owners .pill{white-space:nowrap;padding:4px 7px}
+.owners b{line-height:1.35}
+.owners .by{display:block;color:#61756b;font-size:12px}
+.owners .link{color:#167354;font-size:12px;font-weight:600;margin-top:auto}
+#jump{width:100%;padding:13px 15px;display:flex;justify-content:space-between;font-weight:600}
+.atlas{padding:16px;color:inherit;background:white;border:1px solid #dce3d9}
+.atlas small{color:#537364}
+.atlas h2{font-size:16px;margin:8px 0}
+.rail{display:grid;gap:4px}
+.rail button{display:flex;align-items:center;gap:10px;text-align:left;font-size:14px;border:0;background:#f6f7f3;padding:9px}
+.rail b{font:600 12px Consolas,monospace;color:#426354;background:#e1ebe3;padding:6px;border-radius:7px}
+.rail em{margin-left:auto;font-style:normal;font-size:11px}
+.rail button[data-now=true] b{background:#cef99c;color:#153a2b}
+.rail button[data-now=true]{box-shadow:inset 0 0 0 2px #338664}
+.rail button[aria-pressed=true],.rail button:hover,.atlas .now{background:#194536;color:white}
+.plan{padding:10px;background:#edf4eb;border-radius:10px;font-size:13px}
+.plan h3{margin:0}.plan p{color:#344f46;margin:3px 0 8px}.plan .warning{color:#933e17}
+.flow{padding:12px 0}.rail button{scroll-margin-top:55px}.flow .bar{gap:5px}.flow h2{font-size:18px}
+.flow .countdown{font-size:13px;padding:4px 8px}.flow .countdown b{font-size:15px}
+#history{max-height:360px}
+.departments{padding:0;gap:5px}.departments button,.genres button,.atlas .now{font-size:12px;padding:6px 9px}
+.headline{padding-top:12px}.headline h1{font-size:24px}
+@media(min-width:760px){
+#overview{display:grid;grid-template-columns:36% 1fr;gap:0 18px;align-items:start}
+.cover{min-height:220px}.cover h1{font-size:31px}
+.activity{grid-column:2;grid-row:1/4}
+}
+@media(max-width:680px){
+.nav .mono{display:block;font-size:9px;text-align:right;max-width:100px}
+.nav svg{flex:none}
+table,tbody,td{display:block}thead{display:none}
+tr.agent{display:grid;grid-template-columns:1fr auto;align-items:center;border-top:1px solid #e3e9e1;padding:10px}
+tr.agent td,td:first-child{padding:3px;width:auto;border:0}tr.agent td:nth-child(3){grid-column:1/-1}
+td .person{display:flex;gap:7px}
+.filters>*{flex:1 1 40%}.filters input,.filters #dept{flex-basis:100%}
+.flow .route{gap:3px}.route .person{padding:5px}
+.handover{padding:10px}
+#viewer{padding:10px}#viewer img{height:46vh}
+}
+@media(max-width:340px){.nav .mono{display:none}.owners button{padding:10px}.owners .pill{white-space:normal}.atlas{padding:9px}}
+[hidden]{display:none!important}
 </style>
-<header><div class=nav><svg width="38" height="38" viewBox="0 0 40 40" fill="#c4f294"><path d="M4 4h14v14H4zm18 0h14v14H22zM4 22h14v14H4z"/><circle cx="29" cy="29" r="7"/></svg><div class=brand>Game Studio</div><span class=mono id=updated></span></div></header>
-<main><div class=headline><div><small>Studio desk &nbsp; / &nbsp; Production</small><h1>Team overview</h1><p id=summary></p></div><div class=meter id=meter></div></div>
+<header><div class=nav><svg width="30" height="30" viewBox="0 0 36 36" fill="#ccf893" aria-hidden="true"><path d="M18 4C-6 4 5 29 18 33 31 29 42 4 18 4Z"/><path fill="#12352e" d="M7 14Q16 14 16 23Q7 23 7 14M29 14Q20 14 20 23Q29 23 29 14"/></svg><div class=brand id=brand>Game Studio</div><span class=mono id=updated></span></div></header>
+<main><nav id=tabs aria-label="Studio views"></nav>
+<div id=directory><nav id=departments class=departments aria-label="Department views"></nav>
+<div class=headline><div><small>Studio directory</small><h1 id=heading>Team overview</h1><p id=summary></p></div><div class=meter id=meter></div></div>
+<section class=pad id=deptLive hidden></section></div>
+<div id=collection hidden>
+<div class=bar><h2>Art gallery</h2><div class=genres id=genres></div></div>
+<div id=pieces class=galleryGrid></div>
+<dialog id=viewer aria-labelledby=pieceTitle>
+<div class=bar><h2 id=pieceTitle></h2><button id=closeView>Close ×</button></div>
+<img id=large alt="">
+<div class=bar><div><small id=credit></small><div id=sources></div></div>
+<div class=viewerNav><button id=prev>← Previous</button><button id=next>Next →</button></div></div>
+</dialog></div>
+<div id=overview>
+<section><div class=cover id=cover><small id=phase></small><h1 id=focus></h1></div><div id=progress></div></section>
+<section class=activity aria-label="Current work"><div class=bar><h2>Open work</h2><span id=running title="Session reports expire after three minutes"></span></div><div id=workers></div><div class=owners id=owners></div></section>
+<button id=jump></button>
+<section class=pad><h2>Recent handoffs</h2><div id=recent></div></section></div>
+<div id=road hidden>
 <section class=atlas id=atlas hidden aria-label="Project roadmap">
 <div class=bar><small id=project></small><button class=now id=now>Current milestone</button></div>
 <h2 id=outcome></h2><nav id=rail class=rail aria-label="Milestones"></nav>
-<div class=plan id=plan aria-live=polite></div><div id=chips class=chips></div></section>
-<div class=grid><div><section><div class="pad bar"><h2>Studio roster</h2><small id=count></small></div>
-<div class=filters><input type=search placeholder="Find an agent or task" aria-label="Search agents" id=q><select id=dept aria-label=Department><option value="">All departments</option></select><select id=status aria-label=Status><option value="">All statuses</option><option>Active</option><option>Review</option><option>Queued</option><option>Blocked</option><option>Done</option><option>Idle</option></select><button id=reset>Reset</button></div>
+<div class=plan id=plan aria-live=polite></div></section>
+<section class=pad id=setup><h2>Plan your first milestone</h2><p>Use the roadmap example in <a href="../PROJECT.md">PROJECT.md</a> to add goals and acceptance checks to studio/memory.json. Rebuild the dashboard to see them here.</p></section><section class=pad id=stepsPanel><details id=full><summary id=detailTitle></summary><div id=workflow class=flow></div></details></section>
+</div>
+<div class=grid id=team><div><section><div class="pad bar"><h2>Studio roster</h2><small id=count></small></div>
+<div class=filters><input type=search placeholder="Find an agent or task" aria-label="Search agents" id=q><select id=dept aria-label=Department><option value="">All departments</option></select><select id=status aria-label=Status><option value="">All statuses</option><option value="active">Assigned</option><option>Review</option><option>Queued</option><option>Blocked</option><option>Done</option><option>Idle</option></select><button id=reset>Reset</button></div>
 <table><thead><tr><th>Agent &amp; role</th><th>Status</th><th>Assignment / latest result</th><th></th></tr></thead><tbody id=roster></tbody></table></section></div>
-<aside><div><section class=stage id=stage></section><section class=pad><h2>Work board</h2><div class=stack id=jobs></div></section></div><section class=pad><h2>Handoff log</h2><div id=history></div></section></aside></div>
-<footer>Local board • Displays recorded assignments, not process telemetry. Checks for board updates every 5 seconds. Select an agent for details.</footer></main>
+<aside><div><section class=stage id=stage></section><section class=pad><details><summary>All assignments</summary><div class=stack id=jobs></div></details></section></div><section class=pad><h2>Handoff log</h2><div id=history></div></section></aside></div>
+<footer>Local board • Activity comes from session reports. Cards show task ownership. Checks for updates every 5 seconds.</footer></main>
 <script>/*SNAPSHOT*/
-const $=id=>document.getElementById(id),esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'),cap=v=>v[0].toUpperCase()+v.slice(1),pill=s=>'<span class="pill '+s+'">'+s+'</span>',order=['active','review','blocked','queued','done','idle'],opened=new Set;
+const $=id=>document.getElementById(id),esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'),cap=v=>v[0].toUpperCase()+v.slice(1),pill=s=>'<span class="pill '+s+'">'+(s==='active'?'assigned':s==='review'?'in review':s)+'</span>',order=['active','review','blocked','queued','done','idle'],opened=new Set;
 window.hasPortraits=true;let last='';
 function portrait(name){let idx='Mira Ellis Pip Tess Ravi Inez Kit Niko Jules Sable Omar Cleo Iris Bruno Petra Ren Lina Echo Rowan Gale Bea Ash Fern Vera Max Quinn Dex'.split(' ').indexOf(name);if(idx<0)return '';return '<span role="img" aria-label="'+esc(name)+' portrait" class="badge" style="background-image:url(crew'+Math.floor(idx/9)+'.png);background-position:'+idx%3*50+'% '+Math.floor(idx%9/3)*50+'%"></span>'}
-let selectedGoal='';
+function activity(){
+ const live=(snapshot.activity||[]).filter(w=>w.until*1000>Date.now());
+ const dept=$('dept').value;
+ const active=live.filter(w=>snapshot.people.some(p=>p.name===w.name&&p.dept===dept));
+ $('deptLive').hidden=!dept;
+ $('deptLive').innerHTML='<small>Working now</small> '+(active.map(w=>'<strong>'+esc(w.name)+'</strong> · '+esc(w.action)).join(' / ')||'No current activity reported in this department.');
+ $('running').textContent=live.length?live.length+' active '+(live.length===1?'agent':'agents')+' reported':'No current activity reported';
+ $('workers').innerHTML=live.map(w=>'<p class=live><strong>'+esc(w.name)+'</strong> · '+esc(w.action)+'</p>').join('');
+}
+function assignments(){
+ activity();
+ const {tasks,roadmap:m,focus,next,gallery}=snapshot;
+ const step=m?.steps?.find(s=>s.id===m.current);
+ const art=gallery?.[0];
+ $('brand').textContent=m?.project||'Game Studio';
+ $('cover').style?.setProperty('background-image',art?'linear-gradient(transparent 15%,#091f1cf5),url("'+art.image+'")':'none');
+ $('focus').textContent=focus.replace(/^M\d+ - /,'');
+ $('phase').textContent=step?[step.id,step.title,m.accepted?.includes(step.id)?'Accepted':m.presented?.includes(step.id)?'Decision due':m.playtest?.includes(step.id)?'Playtest ready':'In progress'].join(' · '):'Current focus';
+ const counts=Object.fromEntries(order.map(k=>[k,tasks.filter(t=>t.state===k).length]));
+ const labels={done:'closed',review:'in review',active:'assigned',queued:'queued',blocked:'blocked'};
+ const states=Object.keys(labels).filter(k=>counts[k]);
+ $('progress').innerHTML='<div class=bar><b>Board progress</b><strong>'+counts.done+' / '+tasks.length+' closed</strong></div><div class=track>'+states.map(k=>'<i class="'+k+'" style="flex:'+counts[k]+'"></i>').join('')+'</div><div class=stats>'+states.filter(k=>k!=='done').map(k=>counts[k]+' '+labels[k]).join(' · ')+(counts.blocked?'':(states.some(k=>k!=='done')?' · ':'')+'0 blocked')+'</div><small>Up next</small><p>'+esc(next)+'</p>';
+ if(!tasks.length)$('progress').innerHTML='<b>No tasks assigned yet</b><small>Up next</small><p>'+esc(next)+'</p>';
+ const open=tasks.filter(t=>t.state!=='done').sort((a,b)=>Number(b.state==='blocked')-Number(a.state==='blocked'));
+ $('owners').innerHTML=open.map(t=>'<button data-task="'+tasks.indexOf(t)+'"><span class=person>'+portrait(t.owner)+'<span><strong>'+esc(t.owner)+'</strong><span class=by>'+esc(snapshot.people.find(p=>p.name===t.owner)?.dept||'')+'</span></span>'+pill(t.state)+'</span><b>'+esc(t.goal)+'</b><span class=note>'+esc(t.note)+'</span><span class=link>'+(t.state==='review'?'Awaiting ':'Reviewer · ')+esc(t.reviewer)+' →</span></button>').join('')||'<p>No open assignments.</p>';
+ $('jump').hidden=!step;
+ if(step)$('jump').innerHTML='<span>Project roadmap</span><span>Stage '+(m.steps.indexOf(step)+1)+' of '+m.steps.length+' →</span>';
+}
+function progress(step){
+ const m=snapshot.roadmap,rows=step.rows||[],accepted=m.accepted?.includes(step.id);
+ const presented=accepted||m.presented?.includes(step.id);
+ const ready=rows.filter(t=>t.state==='done').length;
+ const reviews=rows.filter(t=>t.state==='review').length;
+ const first=rows.length-ready-reviews,second=rows.length-ready;
+ const remaining=presented?0:first+second+1;
+ return {rows,accepted,presented,ready,reviews,first,second,remaining};
+}
+function flow(step){
+ const {rows,accepted,presented,ready,reviews,first,second,remaining}=progress(step);
+ const proposed=step.origin==='Proposed',blocked=rows.filter(t=>t.state==='blocked');
+ const count=rows.length||presented?'<b>'+remaining+'</b> '+(proposed?'planned ':'')+'handoff'+(remaining===1?'':'s')+' left':'Awaiting a plan';
+ const line=(name,state,label)=>'<div class="person '+state+'">'+portrait(name)+'<div><strong>'+esc(name)+'</strong><small>'+esc(label)+'</small></div></div>';
+ const arrow=passed=>'<span aria-hidden="true" class="arrow '+(passed?'passed':'')+'">→</span>';
+
+ const info=accepted?'Director accepted this milestone.':presented?'The director has the candidate. Waiting for a playtest decision.':!rows.length?'Work has not been assigned.':proposed?'Suggested roles and dependencies. No assignments have been made.':[
+  ready+' of '+rows.length+' tasks closed',reviews+' in review',blocked.length+' blocked'
+ ].join('  ·  ');
+ const preview=snapshot.roadmap.playtest?.includes(step.id)&&!presented;
+ const title='<div class=bar><div><small>'+esc(step.id)+' · '+esc(step.origin)+(preview?' · Playtest ready':'')+'</small><h2>'+esc(step.title)+' workflow</h2></div><div class=countdown>'+count+'</div></div>';
+ const lanes=[...rows].sort((a,b)=>Number(a.state==="done")-Number(b.state==="done")).map(t=>{
+  const done=t.state==='done',submitted=done||t.state==='review';
+  const needs=t.needs.map(id=>rows.find(r=>r.id===id)||{id}).filter(r=>r.state!=='done');
+  const wait=needs.length?'Waits for '+needs.map(r=>(r.owner?r.owner+' · ':'')+(r.goal||r.id)).join(' + '):'';
+  const reason=t.state==='blocked'?t.note:wait;
+  const hint=t.note||'No result recorded yet.';
+  const owner=({queued:'Queued',active:'Assigned',review:'Submitted',blocked:'Blocked',done:'Complete',planned:'Proposed'})[t.state];
+  const open=expanded.has(t.id)?' open':'';
+  return '<div class=route><details data-row="'+esc(t.id)+'"'+open+'><summary>'+esc(t.goal)+'</summary><p>'+esc(t.id)+' · '+esc(hint)+'</p></details>'+
+   line(t.owner,submitted?'done':t.state==='planned'?'idle':t.state,owner)+arrow(submitted)+
+   line(t.reviewer,done?'done':submitted?'review':'idle',done?'Review closed':submitted?'Review due':'Waiting')+arrow(done)+
+   '<div class="receipt '+(done?'done':'')+'"><b>'+(done?'✓ Closed':submitted?'Awaiting '+esc(t.reviewer):'Awaiting '+esc(t.owner))+'</b>'+
+   (reason?'<p class="reason '+(t.state==='blocked'?'':'wait')+'">'+esc(reason)+'</p>':'')+'</div></div>';
+ }).join('');
+ const finalState=accepted?'Accepted':presented?'Decision due':!rows.length?'Unscheduled':second?'Waiting for '+second+' task'+(second===1?'':'s'):'Ready for QA audit';
+ const final='<div class=handover>'+portrait('Mira')+'<div><b>Mira → Director</b><p>After QA verifies the candidate, Mira sends the build for playtest and sign-off.</p></div><span class="pill '+(accepted?'done':presented?'review':'queued')+'">'+finalState+'</span></div>';
+ $('workflow').innerHTML=title+'<p class=brief>'+esc(info)+'</p>'+(rows.length?'<div class="route flowhead"><small>Task · expand for result</small><small>Owner</small><span></span><small>Reviewer</small><span></span><small>Return to Mira</small></div>':'')+lanes+final+
+  (rows.length&&!presented?'<p class=formula>Estimate for formal sign-off · '+first+' owner → reviewer + '+second+' reviewer → Mira + 1 Mira → director. Parallel handoffs count separately. Rework and your decision are excluded.</p>':'');
+}
+const expanded=new Set;
+$('workflow').addEventListener?.('toggle',e=>{
+ const id=e.target.dataset.row;
+ if(id) e.target.open?expanded.add(id):expanded.delete(id);
+},true);
+let selectedGoal='',showPlan=false;
 function drawGoals(){
  const m=snapshot.roadmap;
  $('atlas').hidden=!m?.steps?.length;
- if($('atlas').hidden)return;
+ $('setup').hidden=!$('atlas').hidden; $('stepsPanel').hidden=$('atlas').hidden; if($('atlas').hidden)return;
  const picked=m.steps.find(s=>s.id===selectedGoal)||m.steps.find(s=>s.id===m.current)||m.steps[0];
+ flow(picked);
  const next=m.steps[m.steps.indexOf(picked)+1],current=picked.id===m.current;
- const accepted=m.accepted||[],scroll=$('rail').scrollLeft;
- $('project').textContent=m.project+'  /  '+accepted.length+' of '+m.steps.length+' milestones accepted';
+ const accepted=m.accepted||[],plan=$('plan');
+ plan.hidden=!showPlan;
+ $('project').textContent=accepted.length+' of '+m.steps.length+' milestones accepted';
  $('outcome').textContent=m.outcome;
  $('now').hidden=current;
- $('rail').innerHTML=m.steps.map((s,i)=>'<button data-step="'+i+'" data-now="'+(s.id===m.current)+'" data-passed="'+accepted.includes(s.id)+'" aria-pressed="'+(s===picked)+'" class="'+(s.risk?'risk':'')+'" title="'+esc(s.risk||s.goal)+'"><b>'+(accepted.includes(s.id)?'✓':String(i+1).padStart(2,'0'))+'</b>'+esc(s.title)+(s.risk?' ⚠':'')+'</button>').join('');
- $('rail').scrollLeft=scroll;
- $('plan').innerHTML='<div><small>'+esc(picked.id)+' · '+(current?'Current goal':accepted.includes(picked.id)?'Accepted':'Planned')+'</small><h3>'+esc(picked.title)+'</h3><p>'+esc(picked.goal)+'</p>'+(picked.risk?'<p class=warning>'+esc(picked.risk)+'</p>':'')+'</div><div><small>Ready when</small><p>'+esc(picked.check)+'</p>'+(next?'<small>Next → '+esc(next.title)+'</small>':'')+'</div>';
- $('chips').innerHTML=snapshot.tasks.map((t,i)=>t.id.startsWith(picked.id+'-')?'<button data-task="'+i+'" title="'+esc(t.note)+'">'+esc(t.state==='review'?t.reviewer:t.owner)+' · '+esc(cap(t.key))+pill(t.state)+'</button>':'').join('');
+ $('rail').innerHTML=m.steps.map((s,i)=>'<button data-step="'+i+'" data-now="'+(s.id===m.current)+'" data-passed="'+accepted.includes(s.id)+'" aria-pressed="'+(showPlan&&s===picked)+'" class="'+(s.risk?'risk':'')+'" title="'+esc(s.risk||s.goal)+'"><b>'+(accepted.includes(s.id)?'✓':String(i+1).padStart(2,'0'))+'</b>'+esc(s.title)+(s.risk?' ⚠':'')+'<em>'+ (accepted.includes(s.id)?'Accepted':s.id===m.current?'Current':s.origin==='Proposed'?'Planned':s.origin==='Current board'?'Assigned':'Archived')+'</em></button>').join('');
+ $('rail').children[m.steps.indexOf(picked)].after?.(plan);
+ $('detailTitle').textContent=picked.id+' · '+picked.rows.length+' tasks and review steps';
+ $('plan').innerHTML='<div><small>'+esc(picked.id)+' · '+(current?'Current goal':accepted.includes(picked.id)?'Accepted':picked.origin)+'</small><h3>'+esc(picked.title)+'</h3><p>'+esc(picked.goal)+'</p>'+(picked.risk?'<p class=warning>'+esc(picked.risk)+'</p>':'')+'</div><div><small>Ready when</small><p>'+esc(picked.check)+'</p>'+(next?'<small>Next → '+esc(next.title)+'</small>':'')+'</div>';
+
 }
-$('rail').onclick=e=>{const b=e.target.closest('[data-step]');if(!b)return;selectedGoal=snapshot.roadmap.steps[b.dataset.step].id;drawGoals();$('rail').children[b.dataset.step].focus({preventScroll:true})};
-$('now').onclick=()=>{selectedGoal='';drawGoals();$('rail').querySelector('[data-now=true]').scrollIntoView({block:'nearest',inline:'center'})};
-$('chips').onclick=e=>{const b=e.target.closest('[data-task]');if(!b)return;const t=snapshot.tasks[b.dataset.task];$('q').value=t.id;$('dept').value=$('status').value='';opened.add(t.owner);draw();$('q').scrollIntoView({block:'center',behavior:'smooth'})};
+$('rail').onclick=e=>{const b=e.target.closest('[data-step]');if(!b)return;const id=snapshot.roadmap.steps[b.dataset.step].id;showPlan=!showPlan||id!==(selectedGoal||snapshot.roadmap.current);selectedGoal=id;drawGoals();$('rail').children[b.dataset.step].focus({preventScroll:true});$('rail').children[b.dataset.step].scrollIntoView?.({block:'nearest'})};
+$('now').onclick=()=>{selectedGoal='';showPlan=true;drawGoals();$('rail').querySelector('[data-now=true]').scrollIntoView({block:'nearest',inline:'center'})};
+$('owners').onclick=e=>{const b=e.target.closest('[data-task]');if(!b)return;const t=snapshot.tasks[b.dataset.task];selectDept('Team');$('q').value=t.id;$('dept').value=$('status').value='';opened.add(t.owner);draw();$('q').scrollIntoView({block:'center',behavior:'smooth'})};
+let genre='',visibleArt=[],piece=0;
+function showPiece(index){
+ piece=(index+visibleArt.length)%visibleArt.length;
+ const item=visibleArt[piece];
+ $('large').src=item.image;
+ $('large').alt=$('pieceTitle').textContent=item.title;
+ $('credit').textContent=item.credit+' · '+(piece+1)+' / '+visibleArt.length;
+ $('sources').innerHTML=Object.entries({'Full image':item.image,...item.files}).map(([label,url])=>'<a href="'+esc(url)+'" target="_blank" rel="noopener">'+esc(label)+'</a>').join('');
+ if(!$('viewer').open)$('viewer').showModal();
+}
+$('closeView').onclick=()=>$('viewer').close();
+$('prev').onclick=()=>showPiece(piece-1);
+$('next').onclick=()=>showPiece(piece+1);
+$('viewer').onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();showPiece(piece+(e.key==='ArrowRight'?1:-1))}};
+$('pieces').onclick=e=>{const b=e.target.closest('[data-piece]');if(b)showPiece(+b.dataset.piece)};
+$('genres').onclick=e=>{const b=e.target.closest('[data-genre]');if(b){genre=b.dataset.genre;art()}};
+function art(){
+ const items=snapshot.gallery||[];
+ const groups=['',...new Set(items.map(i=>i.category))];
+ if(!groups.includes(genre))genre='';
+ visibleArt=items.filter(i=>!genre||genre===i.category);
+ $('genres').innerHTML=groups.map(g=>'<button data-genre="'+esc(g)+'" aria-pressed="'+(g===genre)+'">'+esc(g||'All')+' · '+items.filter(i=>!g||i.category===g).length+'</button>').join('');
+ $('pieces').innerHTML=visibleArt.map((i,n)=>'<button data-piece="'+n+'"><img loading="lazy" alt="" src="'+esc(i.image)+'"><small>'+esc(i.category)+'</small><b>'+esc(i.title)+'</b><span>'+esc(i.credit)+'</span></button>').join('')||'<p>To show artwork here, add a gallery manifest using the <a href="../PROJECT.md">project guide</a>.</p>';
+}
+let view='';
+function selectDept(d){
+ const previousView=view;
+ view=['','Roadmap','Team','Art'].includes(d)?d:'Team';
+ $('dept').value=view==='Team'&&d!=='Team'||d==='Art'?d:'';
+ $('q').value=$('status').value='';
+ if(window.location){window.location.hash=encodeURIComponent(d);if(view!==previousView)window.scrollTo(0,0)}
+ draw();
+}
+$('departments').onclick=e=>{const b=e.target.closest('[data-department]');if(b)selectDept(b.dataset.department)};
 function draw(){
+assignments();
 drawGoals();
 let {people,tasks,events,updated}=snapshot;
-let completed=tasks.filter(t=>t.state==='done').length;
-$('updated').textContent='Board updated  '+updated+'  /  Local';
-$('summary').textContent=people.length+' agents  ·  '+tasks.filter(t=>['active','review'].includes(t.state)).length+' in progress  ·  '+tasks.filter(t=>t.state==='blocked').length+' blocked';
-$('meter').innerHTML='<div class=bar><b>Task progress</b><small>'+completed+' / '+tasks.length+' done</small></div><div class=steps>'+tasks.map(t=>'<i class="'+t.state+'"></i>').join('')+'</div>';
-let depts=[...new Set(people.map(p=>p.dept))];
+const depts=[...new Set(people.map(p=>p.dept))];
 if($('dept').options.length===1)for(let d of depts)$('dept').add(new Option(d,d));
+const dept=$('dept').value;
+$('departments').innerHTML=['',...depts.filter(d=>d!=='Art')].map(d=>'<button data-department="'+esc(d||'Team')+'" aria-pressed="'+(dept===d)+'">'+esc(d||'All roles')+'</button>').join('');
+$('heading').textContent=dept||'Team overview';
+$('tabs').innerHTML=['','Roadmap','Team','Art'].map(v=>'<button data-view="'+v+'" aria-pressed="'+(view===v)+'">'+(v||'Overview')+'</button>').join('');
+$('overview').hidden=!!view;
+$('road').hidden=view!=='Roadmap';
+$('directory').hidden=$('team').hidden=!['Team','Art'].includes(view);
+$('departments').hidden=view==='Art';
+$('collection').hidden=dept!=='Art';
+if(dept==='Art')art();
+if(dept){
+ people=people.filter(p=>p.dept===dept);
+ const names=new Set(people.map(p=>p.name));
+ tasks=tasks.filter(t=>names.has(t.owner)||names.has(t.reviewer));
+ events=events.filter(e=>names.has(e.who)||tasks.some(t=>t.id===e.id));
+}
+let completed=tasks.filter(t=>t.state==='done').length;
+$('updated').textContent='Updated '+updated.slice(5,16);
+$('summary').textContent=people.length+' studio roles  ·  '+tasks.filter(t=>['active','review'].includes(t.state)).length+' open assignments  ·  '+tasks.filter(t=>t.state==='blocked').length+' blocked';
+$('meter').innerHTML='<div class=bar><b>Task progress</b><small>'+completed+' / '+tasks.length+' done</small></div><div class=track>'+order.map(k=>[k,tasks.filter(t=>t.state===k).length]).filter(([,n])=>n).map(([k,n])=>'<i class="'+k+'" style="flex:'+n+'"></i>').join('')+'</div>';
 let rows=people.map(p=>{
-let a=tasks.filter(t=>t.owner===p.name||t.reviewer===p.name&&t.state==='review').map(t=>({...t,state:t.state==='review'&&t.owner===p.name?'queued':t.state})).sort((a,b)=>order.indexOf(a.state)-order.indexOf(b.state));
+let a=tasks.filter(t=>t.owner===p.name||t.reviewer===p.name&&t.state==='review').map(t=>({...t,state:t.state})).sort((a,b)=>order.indexOf(a.state)-order.indexOf(b.state));
 return {...p,a,t:a[0],s:a[0]?.state||'idle'}
 }).sort((a,b)=>order.indexOf(a.s)-order.indexOf(b.s)).filter(p=>(!$('dept').value||p.dept===$('dept').value)&&(!$('status').value||p.s===$('status').value.toLowerCase())&&[p.name,p.title,p.dept,...p.a.map(t=>t.goal+' '+t.note+' '+t.id)].join(' ').toLowerCase().includes($('q').value.trim().toLowerCase()));
 $('count').textContent=rows.length+' of '+people.length;
 $('roster').innerHTML=rows.map(p=>{
 let t=p.t,o=opened.has(p.name);
-return '<tr class=agent tabindex=0 aria-expanded="'+o+'" data-name="'+esc(p.name)+'"><td><div class=person>'+portrait(p.name)+'<div><strong>'+esc(p.name)+'</strong><span>'+esc(p.title)+'</span></div></div></td><td>'+pill(p.s)+'</td><td>'+(t?'<small>'+esc(t.id)+' · '+esc(t.key)+'</small><br>'+esc(t.note):'<span class=muted>Available · '+esc(p.dept)+'</span>')+'</td><td>'+(o?'−':'+')+'</td></tr>'+(o?'<tr class=details><td colspan=4>'+portrait(p.name)+'<small>'+esc(p.dept)+' · '+esc(p.Model)+'</small><p>'+esc(p.Identity)+'</p><b>Reports to </b>'+esc(p['Reports to'])+'<p><b>Tools </b>'+esc(p.Tools)+'</p>'+p.a.map(t=>'<p>'+esc(t.goal)+' · Reviewer '+esc(t.reviewer)+'<br>'+esc(t.check)+'</p>').join('')+'</td></tr>':'')
+return '<tr class=agent tabindex=0 aria-expanded="'+o+'" data-name="'+esc(p.name)+'"><td><div class=person>'+portrait(p.name)+'<div><strong>'+esc(p.name)+'</strong><span>'+esc(p.title)+'</span></div></div></td><td>'+pill(p.s)+'</td><td>'+(t?'<small>'+esc(t.id)+' · '+esc(t.key)+'</small><br>'+esc(t.note||t.goal):'<span class=muted>Available · '+esc(p.dept)+'</span>')+'</td><td>'+(o?'−':'+')+'</td></tr>'+(o?'<tr class=details><td colspan=4>'+portrait(p.name)+'<small>'+esc(p.dept)+' · '+esc(p.Model)+'</small><p>'+esc(p.Identity)+'</p><b>Reports to </b>'+esc(p['Reports to'])+'<p><b>Tools </b>'+esc(p.Tools)+'</p>'+p.a.map(t=>'<p>'+esc(t.goal)+' · Reviewer '+esc(t.reviewer)+'<br>'+esc(t.check)+'</p>').join('')+'</td></tr>':'')
 }).join('')||'<tr><td colspan=4>No agents match these filters.</td></tr>';
 $('stage').innerHTML='<div class=pad><small>Producer brief</small><h2>'+esc(snapshot.focus)+'</h2><p>'+esc(snapshot.next)+'</p></div>';
-$('jobs').innerHTML=tasks.map(t=>'<div>'+pill(t.state)+'<b>'+esc(t.id)+' · '+esc(cap(t.key))+'</b><p>'+esc(t.owner)+' → '+esc(t.reviewer)+'</p></div>').join('')||'<p>No assignments yet.</p>';
-$('history').innerHTML=events.slice().reverse().map(e=>'<div class=line>'+portrait(e.who)+'<div><small>'+e.time+' · '+esc(e.id)+' · '+e.state+'</small><br><b>'+esc(e.who)+'</b><p>'+esc(e.note)+'</p></div></div>').join('')||'<p>Updates appear here when work starts.</p>'
+$('jobs').innerHTML=tasks.map(t=>'<div>'+pill(t.state)+'<b>'+esc(t.id)+' · '+esc(t.key)+'</b><p>'+esc(t.owner)+' → '+esc(t.reviewer)+'</p></div>').join('')||'<p>No assignments yet.</p>';
+const historyRows=events.slice().reverse().map(e=>'<div class=line>'+portrait(e.who)+'<div><small>'+e.time+' · '+esc(e.id)+' · '+(e.state==='active'?'assigned':e.state)+'</small><br><b>'+(e.state==='review'?'Awaiting ':'')+esc(e.who)+'</b><p>'+esc(e.note)+'</p></div></div>');
+$('recent').innerHTML=historyRows.slice(0,3).join('')||'<p>No handoffs yet.</p>';
+$('history').innerHTML=historyRows.join('')||'<p>Updates appear here when work starts.</p>'
 }
 for(let id of ['q','dept','status'])$(id).oninput=draw;
-$('reset').onclick=()=>{for(let id of ['q','dept','status'])$(id).value='';draw()};
+$('dept').oninput=()=>selectDept($('dept').value||'Team');
+$('reset').onclick=()=>selectDept('Team');
+$('tabs').onclick=e=>{const b=e.target.closest('[data-view]');if(b)selectDept(b.dataset.view)};
+$('jump').onclick=()=>{selectedGoal='';showPlan=false;selectDept('Roadmap')};
 $('roster').onclick=e=>{let n=e.target.closest('[data-name]')?.dataset.name;if(n){opened.has(n)?opened.delete(n):opened.add(n);draw()}};
 $('roster').onkeydown=e=>{if(e.key==='Enter')e.target.click()};
 window.renderStudio=()=>{if(last!==snapshot.updated){last=snapshot.updated;draw()}};renderStudio();
-setInterval(()=>{let s=document.createElement('script');s.src='data.js?at='+Date.now();s.onload=s.onerror=()=>s.remove();document.body.append(s)},5000)
+window.onhashchange=()=>{
+ const match=['Roadmap','Team',...snapshot.people.map(p=>p.dept)].find(d=>'#'+encodeURIComponent(d)===window.location.hash)||'';
+ if(match!==($('dept').value||view))selectDept(match);
+};
+if(window.location?.hash)window.onhashchange();
+
+setInterval(()=>{activity();let s=document.createElement('script');s.src='data.js?at='+Date.now();s.onload=s.onerror=()=>s.remove();document.body.append(s)},5000)
 </script></html>

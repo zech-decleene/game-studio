@@ -31,6 +31,22 @@ Add a top-level `roadmap` field to the project's `studio/memory.json`. The map s
 
 Run `python -B studio/dashboard.py` and open `Dashboard/index.html`. Select a milestone to see its goal, acceptance check and assigned people. An optional `risks` object maps milestone IDs to open memory record IDs.
 
+## Add local artwork
+
+Create `studio/gallery.json` with project-relative file paths. The first available image appears on the overview. Only existing files appear in the gallery. Run `python -B studio/dashboard.py` after adding files.
+
+```json
+[
+  {
+    "title": "First room",
+    "category": "Concepts",
+    "credit": "Art team",
+    "image": "Art/Room.png",
+    "files": {"Source": "Art/Room.blend"}
+  }
+]
+```
+
 ## Configure acceptance checks
 
 Edit [studio/project.json](studio/project.json). Each milestone ID maps to its required check labels. Give every task in that milestone the same prefix, such as `M01-INTEGRATE`. Milestone IDs start with an uppercase letter and use uppercase letters and digits. Check labels use lowercase words or digits separated by hyphens. The template adds `integration` and `regression` automatically. Use an empty list for a milestone that only needs those two checks.
