@@ -1,0 +1,34 @@
+<style>
+.nav .get{font-size:13px;color:#d7ffb2;white-space:nowrap}
+#exercise{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:22px;background:#fff;border:1px solid #dce3d9;border-radius:14px;padding:16px;margin-bottom:16px}
+#exercise h2{margin:3px 0 5px;font-size:22px;line-height:1.2}
+#exercise p{color:#41574f;font-size:14px}
+#exercise figure{margin:0;min-width:0}
+#exercise figcaption{font-size:12px;font-weight:600;margin-top:5px}
+#exercise img{aspect-ratio:1.64;object-fit:cover;border-radius:9px}
+#compare{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+#actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center}
+#advance{background:#174d3e;color:white;font-weight:600}
+#advance:hover{background:#26684d}
+#restart{font-size:13px}
+@media(max-width:760px){
+#exercise{grid-template-columns:1fr;gap:8px;padding:12px}
+.nav .get{margin-left:auto;font-size:12px}
+.nav .mono{display:none}
+#exercise h2{font-size:19px}
+#exercise p{font-size:13px}
+#actions button{padding:7px 9px}
+}
+</style>
+<section id=exercise aria-label="Interactive art review">
+<div id=compare>
+<figure><img src="art/coast.svg" alt="Cream lighthouse with a red band and dark roof"><figcaption>Harbor reference</figcaption></figure>
+<figure><img id=bell src="art/first.svg" alt="Violet metal pier bell"><figcaption id=version>First pass</figcaption></figure>
+</div>
+<div>
+<small>Demo · Art review</small>
+<h2>Does this bell belong on the pier?</h2>
+<p id=story aria-live=polite></p>
+<div id=actions><button id=advance></button><button id=restart>Reset demo</button></div>
+</div>
+</section>

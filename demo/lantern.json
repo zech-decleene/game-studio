@@ -1,0 +1,143 @@
+{
+  "focus": "The fogbound reef",
+  "next": "Try the crossing with the map closed. Can you find the pier by sound alone?",
+  "roadmap": {
+    "project": "Lantern Post",
+    "outcome": "Deliver mail to seven islands before sunrise.",
+    "current": "M03",
+    "accepted": [
+      "M01",
+      "M02"
+    ],
+    "steps": [
+      {
+        "id": "M01",
+        "title": "Boat controls",
+        "goal": "Steer a small mail boat.",
+        "check": "Dock without hitting the pier."
+      },
+      {
+        "id": "M02",
+        "title": "Harbor route",
+        "goal": "Follow the channel markers.",
+        "check": "Arrive before sunset."
+      },
+      {
+        "id": "M03",
+        "title": "Night crossing",
+        "goal": "Navigate the reef using the lighthouse beam and the sound of the bell.",
+        "check": "Deliver the mail in fog without opening the map."
+      },
+      {
+        "id": "M04",
+        "title": "Storms",
+        "goal": "Keep the boat afloat.",
+        "check": "Finish a crossing in heavy seas."
+      },
+      {
+        "id": "M05",
+        "title": "Island post office",
+        "goal": "Sort the mail.",
+        "check": "Send a letter home."
+      },
+      {
+        "id": "M06",
+        "title": "Save and resume",
+        "goal": "Keep each delivery.",
+        "check": "Reopen a route after quitting."
+      },
+      {
+        "id": "M07",
+        "title": "Playtest",
+        "goal": "Test the full route.",
+        "check": "Three new players finish unassisted."
+      }
+    ]
+  },
+  "tasks": [
+    {
+      "id": "M03-HULL",
+      "state": "done",
+      "key": "hull",
+      "owner": "Petra",
+      "reviewer": "Cleo",
+      "goal": "Build the mail boat",
+      "note": "The cabin fits under the bridge.",
+      "needs": [],
+      "writes": [
+        "Game/HULL"
+      ],
+      "check": "Clear the lowest bridge with a full load."
+    },
+    {
+      "id": "M03-TIDE",
+      "state": "done",
+      "key": "tide",
+      "owner": "Niko",
+      "reviewer": "Inez",
+      "goal": "Simulate the tide",
+      "note": "The boat rises with the tide.",
+      "needs": [],
+      "writes": [
+        "Game/TIDE"
+      ],
+      "check": "Float above the reef at high tide."
+    },
+    {
+      "id": "M03-FOG",
+      "state": "done",
+      "key": "fog",
+      "owner": "Ren",
+      "reviewer": "Cleo",
+      "goal": "Set fog distance",
+      "note": "The pier fades at 40 meters.",
+      "needs": [],
+      "writes": [
+        "Game/FOG"
+      ],
+      "check": "Hide the pier beyond 40 meters."
+    },
+    {
+      "id": "M03-BEAM",
+      "state": "active",
+      "key": "beam",
+      "owner": "Jules",
+      "reviewer": "Inez",
+      "goal": "Time the lighthouse sweep",
+      "note": "Tuning the gap between flashes so the reef stays visible during a turn.",
+      "needs": [],
+      "writes": [
+        "Game/BEAM"
+      ],
+      "check": "Keep the reef visible through the turn."
+    },
+    {
+      "id": "M03-PIER",
+      "state": "review",
+      "key": "pier",
+      "owner": "Petra",
+      "reviewer": "Cleo",
+      "goal": "Match the pier bell to the lighthouse",
+      "note": "First pass ready. Compare the finish with the harbor reference.",
+      "needs": [],
+      "writes": [
+        "Game/Pier"
+      ],
+      "check": "Read the red band at boat distance. Keep the rope clear of the frame."
+    },
+    {
+      "id": "M03-REEF",
+      "state": "active",
+      "key": "reef",
+      "owner": "Bea",
+      "reviewer": "Rowan",
+      "goal": "Widen the channel at low tide",
+      "note": "Moving two rocks to leave room for a late turn.",
+      "needs": [],
+      "writes": [
+        "Game/REEF"
+      ],
+      "check": "Clear the rocks at low tide without reversing."
+    }
+  ]
+}

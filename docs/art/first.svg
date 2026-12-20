@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 220">
+<title>First pass: polished violet bell in a steel frame</title>
+<defs><linearGradient id="metal"><stop stop-color="#43258a"/><stop offset=".32" stop-color="#edbfff"/><stop offset=".42" stop-color="#bd78ff"/><stop offset="1" stop-color="#461893"/></linearGradient></defs>
+<rect width="360" height="220" fill="#c1c3e1"/>
+<path fill="#a1a3c5" d="M0 162H360V220H0z"/>
+<ellipse cx="180" cy="193" rx="126" ry="9" fill="#686a92"/>
+<path d="M91 190V36H269V190M180 36V64" fill="none" stroke="#444463" stroke-width="17"/>
+<path d="M88 190V33H270" fill="none" stroke="#8184aa" stroke-width="6"/>
+<path d="M70 193V176H112V193ZM248 193V176H290V193Z" fill="#363656"/>
+<circle cx="180" cy="155" r="15" fill="#282545"/>
+<path d="M113 156V140C145 132 112 56 180 56S215 132 247 140V156Z" fill="url(#metal)" stroke="#39236e" stroke-width="4"/>
+<path d="M121 137H239M130 128H230" stroke="#82f5ff" stroke-width="4"/>
+</svg>

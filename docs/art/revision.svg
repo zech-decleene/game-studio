@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 220">
+<title>Revised harbor bell with a red stripe, worn cream paint and a rope pull</title>
+<rect width="360" height="220" fill="#ffd698"/>
+<path fill="#cc785e" d="M0 150L44 131 70 139 97 121 148 165 255 163 323 116 360 133V220H0Z"/>
+<path fill="#449199" d="M0 157H360V220H0Z"/>
+<path d="M10 173H86M278 180H344M15 164H49M283 165H314" stroke="#ffe2ab" stroke-width="3"/>
+<path fill="#172a3d" d="M0 211L54 188H319L360 205V220H0Z"/>
+<path d="M88 191L99 43H262L273 191M180 35V66" fill="none" stroke="#172a3d" stroke-width="23"/>
+<path d="M82 189L93 43M256 43L267 189" stroke="#466063" stroke-width="7"/>
+<path fill="#172a3d" d="M65 43L180 10 295 43V51H65Z"/>
+<path fill="#d74942" d="M65 43L180 10 257 32H139L106 43Z"/>
+<path d="M180 150Q169 169 184 181Q197 192 184 209" stroke="#f5bb65" stroke-width="8" fill="none"/>
+<circle cx="180" cy="152" r="15" fill="#172a3d"/>
+<path d="M116 152V141C144 129 116 61 180 61S216 129 244 141V152Z" fill="#fff0bd" stroke="#172a3d" stroke-width="5"/>
+<path fill="#d7ab78" d="M180 64Q203 69 202 111L211 139H238C218 116 238 64 180 64Z"/>
+<path fill="#d74942" d="M136 94H224L227 119H133Z"/>
+<path fill="#fff0bd" d="M139 94H157L143 100ZM159 119L172 113L169 119Z"/>
+<path d="M117 141H243" stroke="#172a3d" stroke-width="5"/>
+<path d="M75 54H116M244 54H285M69 176H105M255 176H291" stroke="#e5a554" stroke-width="6"/>
+</svg>
