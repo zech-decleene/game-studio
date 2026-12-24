@@ -12,6 +12,25 @@
 
 *Lantern Post is fictional. The demo simulates handoffs in your browser and resets on reload. Your own dashboard starts empty and reads assignments from project files.*
 
+## Install as an agent skill
+
+Start with **[Game Studio](https://github.com/zech-decleene/game-studio/releases/latest/download/game-studio.zip)**. The core skill includes the 27 roles, workflows, shared art brief, Python tools and dashboard. Add [Blender](https://github.com/zech-decleene/game-studio/releases/latest/download/game-studio-blender.zip) or [Unity](https://github.com/zech-decleene/game-studio/releases/latest/download/game-studio-unity.zip) if you use them.
+
+1. Extract each ZIP into your host's skills folder. For a project that uses `.agents/skills/`, check that `.agents/skills/game-studio/SKILL.md` exists.
+2. Open the game folder in your agent host. Reload skills if needed. Try this prompt for a plan without writing files.
+
+> Use $game-studio to plan a five-minute prototype about delivering mail by boat. Give me the smallest playable loop, who builds it, who reviews it and how I should playtest it.
+
+3. To start a persistent board, ask **“Use $game-studio to set up this project and open the dashboard. Keep my existing project instructions.”** Setup requires Python 3.11+. The skill works from local files and keeps each game's board separate.
+
+Already have a checkout? Run this from the template folder to install only the core skill into an existing game folder.
+
+```sh
+python -B install.py ../MyGame --skills-only --skill core
+```
+
+[Browse all three skills](skills) · [Download the release](https://github.com/zech-decleene/game-studio/releases/latest)
+
 ## Keep models consistent across a game
 
 Two props can look good on their own and feel out of place together. Give the next artist an approved reference, a scale anchor and a camera view to match. Then ask a reviewer to compare both pieces in the same light.

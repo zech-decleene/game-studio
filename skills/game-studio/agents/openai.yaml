@@ -1,0 +1,4 @@
+interface:
+  display_name: "Game Studio"
+  short_description: "Plan and run game milestones with a shared studio board"
+  default_prompt: "Use $game-studio to plan a playable milestone with named owners, review checks and a playtest route."

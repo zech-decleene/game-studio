@@ -4,7 +4,7 @@ import argparse
 import shutil
 import json
 
-SKILLS = ("blender", "unity")
+SKILLS = ("core", "blender", "unity")
 
 
 def install(target, skills=(), skills_only=False):
@@ -27,11 +27,11 @@ def install(target, skills=(), skills_only=False):
     for name in set(skills):
         if name not in SKILLS:
             raise ValueError(f'Unknown skill: {name}')
-        folder = source/'skills'/f'game-studio-{name}'
+        folder = source/'skills'/('game-studio' if name == 'core' else f'game-studio-{name}')
         if not (folder/'SKILL.md').is_file():
             raise ValueError(f'Missing skill: {name}. Run from the full template.')
         for item in folder.rglob('*'):
-            if item.is_file() and item.suffix in {'.md', '.py', '.yaml'}:
+            if item.is_file() and item.suffix in {'.md', '.py', '.yaml', '.json', '.html', '.png', '.example'}:
                 files[target/'.agents'/'skills'/folder.name/item.relative_to(folder)] = item
     for dest, item in files.items():
         if (not item.is_file() or item.resolve() != item or dest.exists() or dest.is_symlink()

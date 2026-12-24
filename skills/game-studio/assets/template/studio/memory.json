@@ -1,0 +1,68 @@
+{
+  "focus": "Project setup",
+  "next": "Fill in PROJECT.md and agree the first milestone with the director.",
+  "board": "studio/board.json",
+  "archives": [],
+  "records": {
+    "D01": {
+      "kind": "decision",
+      "summary": "Five departments report to Mira. See Phase 1 for ownership and escalation.",
+      "source": "STUDIO.md"
+    },
+    "D02": {
+      "kind": "decision",
+      "summary": "Use the project’s approved tools, visual references and scale for asset work.",
+      "source": "studio/ROSTER.md"
+    },
+    "D03": {
+      "kind": "decision",
+      "summary": "Reuse or script recurring work and tests. Send concise results and paths.",
+      "source": "studio/ROSTER.md"
+    },
+    "U01": {
+      "kind": "reuse",
+      "summary": "Named role profiles and reporting validation. Run python studio/roster.py NAME.",
+      "source": "studio/roster.py"
+    },
+    "U02": {
+      "kind": "reuse",
+      "summary": "Assignment conflicts, scope and dependency validation. Run python studio/board.py studio/board.json.",
+      "source": "studio/board.py"
+    },
+    "U03": {
+      "kind": "reuse",
+      "summary": "Session resume, evidence checks and search. Run python studio/memory.py --help.",
+      "source": "studio/memory.py"
+    },
+    "U04": {
+      "kind": "reuse",
+      "summary": "Project onboarding and links to approved scope, technology and acceptance checks.",
+      "source": "PROJECT.md"
+    },
+    "U05": {
+      "kind": "reuse",
+      "summary": "Development, asset creation, code review, testing, integration, bug fixes and milestone acceptance procedures.",
+      "source": "studio/WORKFLOWS.md"
+    },
+    "U06": {
+      "kind": "reuse",
+      "summary": "Milestone review templates and candidate evidence checker. Run python -B studio/review.py --help.",
+      "source": "studio/review.py"
+    },
+    "U07": {
+      "kind": "reuse",
+      "summary": "Tool integrations and role access for Unity, Blender, Git LFS, Claude Code, image generation and MCP.",
+      "source": "studio/TOOLS.md"
+    },
+    "U08": {
+      "kind": "reuse",
+      "summary": "Tool discovery, declared permissions and Unity test XML. Run python -B studio/toolchain.py doctor.",
+      "source": "studio/toolchain.py"
+    },
+    "U09": {
+      "kind": "reuse",
+      "summary": "Shared asset brief for consistent art direction and review.",
+      "source": "studio/ART_BRIEF.md"
+    }
+  }
+}
